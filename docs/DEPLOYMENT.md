@@ -21,7 +21,7 @@ Prima della pubblicazione: `npm run check` con 147 test, lint/tipi/i18n/document
 
 Ramo `feat/account-reauth` (commit `1df6fb8`, fasi A e B), pubblicato **solo su staging** da una copia di lavoro pulita: la cartella principale contiene copie non tracciate `drizzle/0007_auth_compatibility 2.sql` e `0008_auth_bootstrap_legacy 2.sql`, che `wrangler d1 migrations list` elencava come migrazioni da applicare. Dalla copia pulita mancava solo la `0009_session_metadata`, applicata a `ipagell-staging` (stato `7/legacy` invariato). Worker `ipagell-staging` versione `72995954-84ef-425d-8b37-fa930e78b982`. Dopo: `/`, `/app`, `/legale` 200; `providers` `{"google":true}`; `/api/account`, `/api/auth/security`, `/api/auth/sessions` 401 senza sessione (i primi secondi dopo il deploy rispondevano ancora 405/404 della versione precedente); Origin estraneo 403. Giro reale con Google: [fase B, §6](ACCOUNT-REAUTH-FASE-B-2026-11-25.md#6-prove). Produzione non toccata.
 
-**Prima di un deploy di produzione dalla cartella principale** togliere o spostare le copie « 2» da `drizzle/`: `deploy:cloudflare` applica le migrazioni con `wrangler.jsonc` dalla radice e le includerebbe.
+**Prima di un deploy di produzione dalla cartella principale** togliere o spostare le copie « 2» da `drizzle/`: `deploy:cloudflare` applica le migrazioni con `wrangler.jsonc` dalla radice e le includerebbe. Dal 2 dicembre 2026 lo script si ferma se le trova.
 
 ### Pubblicare un aggiornamento
 
@@ -31,7 +31,27 @@ npm run release:prepare
 npm run deploy:cloudflare
 ```
 
-`deploy:cloudflare` controlla che il checkout sia `main` pulita e allineata a `origin/main`, compila con `IPAGELL_DEPLOY_TARGET=cloudflare`, verifica che la config generata in `dist/server/wrangler.json` sia quella di produzione (Worker `ipagell`, D1 `ipagell-live`), esegue un dry run, applica al D1 remoto le migrazioni non ancora applicate e pubblica il Worker con quella config. `wrangler.jsonc` dalla radice non si usa per il deploy: la sua `main` punta all'entry del binding locale. Lo staging si pubblica con `CLOUDFLARE_ENV=staging npm run build:cloudflare` seguito da `npx wrangler deploy -c dist/server/wrangler.json`, senza il passo di migrazione di produzione. Una migrazione applicata non si annulla con un rollback del codice. Richiede Node 22.23.4+ / 24.22.1+ / 26.12.1+; su questo Mac si usa `/opt/homebrew/opt/node@24/bin`.
+`deploy:cloudflare` controlla che il checkout sia `main` pulita e allineata a `origin/main`, compila con `IPAGELL_DEPLOY_TARGET=cloudflare`, verifica che la config generata in `dist/server/wrangler.json` sia quella di produzione (Worker `ipagell`, D1 `ipagell-live`), esegue un dry run, applica le migrazioni approvate (vedi sotto) e pubblica il Worker con quella config. `wrangler.jsonc` dalla radice non si usa per il deploy: la sua `main` punta all'entry del binding locale. Lo staging si pubblica con `CLOUDFLARE_ENV=staging npm run build:cloudflare` seguito da `npx wrangler deploy -c dist/server/wrangler.json`, senza il passo di migrazione di produzione. Una migrazione applicata non si annulla con un rollback del codice. Richiede Node 22.23.4+ / 24.22.1+ / 26.12.1+; su questo Mac si usa `/opt/homebrew/opt/node@24/bin`.
+
+#### Blocco delle migrazioni
+
+Lo script si ferma, senza applicare né pubblicare nulla, se:
+
+- nel checkout ci sono modifiche o file non tracciati;
+- `drizzle/` non coincide con il commit (file in più, anche ignorati da Git, o file modificati);
+- non riesce a leggere dal D1 le migrazioni già applicate (sola lettura di `d1_migrations`);
+- il D1 ha migrazioni che mancano nel checkout, oppure ne manca una più vecchia dell'ultima applicata;
+- c'è una migrazione in attesa non approvata per nome, o un'approvazione che non corrisponde a una migrazione in attesa.
+
+Il controllo su `drizzle/` e sul D1 è ripetuto subito prima di applicare. `IPAGELL_DEPLOY_ANY_BRANCH=1` salta solo i controlli su ramo e checkout, mai quelli su `drizzle/` e sulle migrazioni. Se nessuna migrazione è in attesa, `migrations apply` non viene eseguito.
+
+Per approvare: prima backup, prova di ripristino su un D1 separato e verifica su staging; poi il nome esatto del file (più nomi separati da virgola):
+
+```bash
+IPAGELL_APPROVE_MIGRATIONS="0010_esempio.sql" npm run deploy:cloudflare
+```
+
+Lo script non verifica che backup, ripristino e staging siano stati fatti: l'approvazione resta una responsabilità del proprietario. Se la migrazione riesce ma la pubblicazione fallisce, ripetere il comando senza la variabile.
 
 ### Rilascio del 19 novembre 2026
 

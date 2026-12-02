@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## Non pubblicato — Blocco delle migrazioni nel deploy
+
+- `npm run deploy:cloudflare` si ferma se trova file non tracciati, se `drizzle/` non coincide con il commit o se una migrazione in attesa non è approvata per nome con `IPAGELL_APPROVE_MIGRATIONS`. Senza migrazioni in attesa non esegue più `migrations apply`. Nessuna modifica all'app, allo schema o ai dati. [Regole](docs/DEPLOYMENT.md#blocco-delle-migrazioni).
+
 ## 25 novembre 2026 — Pannello Account (fase C) (Worker `d97b7254`)
 
 - Impostazioni → Preferenze → «Account»: metodo d'accesso (nome utente o Google), data di creazione e, per gli account Google, che cosa iPagell conserva e che non c'è password né codice di recupero. L'handle tecnico `u_…` degli account Google non compare più, né nelle Impostazioni né nell'onboarding.
