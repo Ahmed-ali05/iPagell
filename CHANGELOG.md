@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## Non pubblicato — Avvisi di sicurezza nelle dipendenze di sviluppo
+
+- `cross-spawn` 7.1.2, `terser` 5.51.4 e override `ws` 8.23.1: audit di nuovo a zero. Nessuna dipendenza di produzione cambiata. [Dettagli](docs/DEPENDENCY-SECURITY-2026-10-10.md#aggiornamento--2-dicembre-2026).
+
 ## Non pubblicato — Blocco delle migrazioni nel deploy
 
 - `npm run deploy:cloudflare` si ferma se trova file non tracciati, se `drizzle/` non coincide con il commit o se una migrazione in attesa non è approvata per nome con `IPAGELL_APPROVE_MIGRATIONS`. Senza migrazioni in attesa non esegue più `migrations apply`. Nessuna modifica all'app, allo schema o ai dati. [Regole](docs/DEPLOYMENT.md#blocco-delle-migrazioni).

@@ -36,3 +36,15 @@ Le prove browser della modifica UI non vengono ripetute: questa correzione rigua
 ## Manutenzione
 
 Controllare le release upstream di braces. Quando esiste una correzione verificata, rimuovere la dipendenza locale, il relativo override e `vendor/braces`; adeguare la prova di risoluzione mantenendo le regressioni su input malevoli e glob reali. Rigenerare lockfile/inventario, rieseguire questi controlli e verificare CI/build prima della pubblicazione. La patch non introduce un’esenzione permanente dall’audit.
+
+## Aggiornamento — 2 dicembre 2026
+
+Tre avvisi pubblicati il 1° dicembre hanno fermato l'audit della CI, anche per il codice già su `main`. Riguardano solo strumenti di sviluppo e build: `npm audit --omit=dev` segnala zero vulnerabilità.
+
+| Origine | Risoluzione |
+|---|---|
+| [cross-spawn <7.1.0, GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) | Lockfile a 7.1.2, già ammessa da ESLint. |
+| [terser <5.51.3, GHSA-6jpm-p5cq-9q44](https://github.com/advisories/GHSA-6jpm-p5cq-9q44) | Lockfile a 5.51.4. |
+| [ws <8.23.0, GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) | Override a 8.23.1: Miniflare e il plugin Vite di Cloudflare fissano versioni vulnerabili. |
+
+Rimuovere l'override `ws` quando `wrangler`, `miniflare` e `@cloudflare/vite-plugin` dipendono da soli da 8.23.0 o successiva.
