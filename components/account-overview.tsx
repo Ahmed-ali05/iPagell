@@ -38,10 +38,10 @@ export function AccountOverview({ username, method }: {
   return (
     <section className="account-overview" aria-labelledby="account-overview-title">
       <div className="account-overview-head">
-        <h3 id="account-overview-title">{t("account.title")}</h3>
+        <h3 id="account-overview-title">{t("account.methods")}</h3>
         <small>{profile ? t("account.created", { date: date(profile.createdAt) }) : ""}</small>
       </div>
-      <ul className="account-methods" aria-label={t("account.methods")}>
+      <ul className="account-methods">
         {!google && (
           <li>
             <KeyRound aria-hidden="true" />

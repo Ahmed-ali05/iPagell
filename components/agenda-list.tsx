@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Bell, BookOpen, CalendarDays, Check, ChevronRight, Settings2, Trash2 } from "lucide-react";
+import { Bell, BookOpen, CalendarDays, Check, ChevronRight, Pencil, Settings2, Trash2 } from "lucide-react";
 import { ActionMenu } from "@/components/action-menu";
 import { EmptyState } from "@/components/diary-empty-state";
 import { useI18n } from "@/components/i18n-provider";
@@ -18,12 +18,13 @@ const groupLabels: Record<AgendaGroupId, MessageKey> = {
 const openGroups = ["overdue", "today", "upcoming"] as const;
 const closedGroups = ["completed", "cancelled"] as const;
 
-export function AgendaList({ items, subjects, onToggle, onDelete, onPersonal, onOpenNotes,
+export function AgendaList({ items, subjects, onToggle, onEdit, onDelete, onPersonal, onOpenNotes,
   pendingShared, blockedShared, focusItemId, compact = false, emptyTitle, heading, totalOpen, truncated = false, onShowAll,
 }: {
   items: AgendaDisplayItem[];
   subjects: Subject[];
   onToggle: (id: string) => void;
+  onEdit: (id: string) => void;
   onDelete: (id: string) => void;
   onPersonal: (item: ClassSubscription) => void;
   onOpenNotes: (item: AgendaDisplayItem) => void;
@@ -95,7 +96,7 @@ export function AgendaList({ items, subjects, onToggle, onDelete, onPersonal, on
         {saving ? <Spinner aria-label={t("common.saving")} /> : item.completed && <Check size={17} aria-hidden="true" />}
       </button>
       <div className="agenda-row-copy">
-        <h4>{item.title}</h4>
+        <h4>{item.shared ? item.title : <button type="button" className="agenda-title-edit" onClick={() => onEdit(item.id)}><span className="sr-only">{t("entry.editActivity")}: </span>{item.title}</button>}</h4>
         <div className="agenda-row-meta">
           <span className="agenda-row-subject"><i className="subject-dot" style={{ background: subject?.color ?? "#7772d5" }} aria-hidden="true" />{subject?.name ?? item.shared?.event.subject}</span>
           <span>{item.kind === "test" ? t("entry.test") : t("entry.task")}</span>
@@ -110,6 +111,7 @@ export function AgendaList({ items, subjects, onToggle, onDelete, onPersonal, on
       </div>
       <ActionMenu label={t("common.moreFor", { name: item.title })} items={[
         ...(item.shared ? [{ label: t("agenda.personalSettings"), icon: Settings2, onSelect: () => onPersonal(item.shared!), disabled: saving || blocked }] : []),
+        ...(item.shared ? [] : [{ label: t("entry.editActivity"), icon: Pencil, onSelect: () => onEdit(item.id) }]),
         { label: t(item.shared ? "agenda.removeShared" : "agenda.deleteActivity"), icon: Trash2, danger: true, disabled: saving || blocked, onSelect: () => onDelete(item.id) },
       ]} />
     </article>;

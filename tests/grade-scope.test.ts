@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { initialGradeScope, resolveGradeScope, scopeGrades, scopePeriods } from "../lib/grade-scope";
+import { gradePeriodMismatch, initialGradeScope, overlappingPeriods, periodContains, periodLongerThanYear, resolveGradeScope, scopeGrades, scopePeriods } from "../lib/grade-scope";
 import { generalAverage, gradeTrend, neededGrade, subjectAverage } from "../lib/calculations";
 import { backupSchema } from "../lib/validation";
 import { createDiary } from "../lib/new-diary";
@@ -89,4 +89,50 @@ test("simulation preserves small positive effective weight from grade weight tim
   const selected = [grade("first", "p1", 4, 0.1)];
   assert.equal(neededGrade(subject, selected, 5, 0.1 * 0.1), 6);
   assert.equal(subjectAverage(subject, [...selected, grade("next", "p2", 6, 0.1)]), 5);
+});
+
+// Shape of a real-world entry mistake: the first term's end year typed one year too late.
+const typoPeriods: Semester[] = [
+  { id: "second", name: "Second term", schoolYear: "2026/27", startDate: "2027-01-07", endDate: "2027-06-08" },
+  { id: "first", name: "First term", schoolYear: "2026/27", startDate: "2026-09-14", endDate: "2027-12-22" },
+  { id: "done", name: "Old", schoolYear: "2025/26", startDate: "2025-09-15", endDate: "2026-06-10", archived: true },
+];
+
+test("period warnings flag overlaps and periods longer than a year, excluding the period itself", () => {
+  assert.deepEqual(overlappingPeriods(typoPeriods[1], typoPeriods).map((p) => p.id), ["second"]);
+  assert.deepEqual(overlappingPeriods(typoPeriods[0], typoPeriods).map((p) => p.id), ["first"]);
+  assert.equal(periodLongerThanYear(typoPeriods[1]), true);
+  const fixed = { ...typoPeriods[1], endDate: "2026-12-22" };
+  assert.deepEqual(overlappingPeriods(fixed, typoPeriods), []);
+  assert.equal(periodLongerThanYear(fixed), false);
+  // A new draft has no id and is compared with every saved period; touching days count as overlap.
+  assert.deepEqual(overlappingPeriods({ startDate: "2026-06-10", endDate: "2026-09-01" }, typoPeriods).map((p) => p.id), ["done"]);
+  assert.equal(periodLongerThanYear({ startDate: "2026-09-01", endDate: "2027-09-01" }), false);
+  assert.equal(periodLongerThanYear({ startDate: "2026-09-01", endDate: "2027-09-02" }), true);
+  // Incomplete or reversed dates while typing never produce a warning.
+  assert.deepEqual(overlappingPeriods({ startDate: "2026-09-14", endDate: "" }, typoPeriods), []);
+  assert.deepEqual(overlappingPeriods({ startDate: "2027-03-01", endDate: "2027-02-01" }, typoPeriods), []);
+  // The existing fixture keeps a deliberate whole-year period: it is reported, never rejected.
+  assert.deepEqual(overlappingPeriods(periods[3], periods).map((p) => p.id), ["p1", "p2"]);
+  // Import keeps accepting such data: the check is advisory only.
+  const diary = createDiary({ name: "QA", school: "", semester: "First", schoolYear: "2026/27", startDate: "2026-08-01", endDate: "2027-07-31", preset: "basic" });
+  const imported = backupSchema.safeParse({ app: "iPagell", exportedAt: "2026-11-27T16:17:52.438Z",
+    data: { ...diary.data, semesters: typoPeriods }, preferences: { ...diary.preferences, currentSemesterId: "first" } });
+  assert.equal(imported.success, true);
+});
+
+test("grade date warning names the selected period and suggests the single matching one", () => {
+  const fixed = typoPeriods.map((p) => p.id === "first" ? { ...p, endDate: "2026-12-22" } : p);
+  assert.equal(gradePeriodMismatch("2026-11-11", "first", fixed), null);
+  assert.deepEqual(gradePeriodMismatch("2027-03-02", "first", fixed), { period: fixed[1], suggestion: fixed[0] });
+  // Holidays between terms: warn without guessing a destination.
+  assert.deepEqual(gradePeriodMismatch("2026-12-28", "first", fixed), { period: fixed[1] });
+  // Overlapping periods both contain the date: no warning for either choice.
+  assert.equal(gradePeriodMismatch("2027-03-02", "first", typoPeriods), null);
+  // Active periods win over archived ones; unknown period or bad date stays silent.
+  const withArchivedTwin = [...fixed, { ...fixed[0], id: "twin", archived: true }];
+  assert.equal(gradePeriodMismatch("2027-03-02", "first", withArchivedTwin)?.suggestion?.id, "second");
+  assert.equal(gradePeriodMismatch("2027-03-02", "missing", fixed), null);
+  assert.equal(gradePeriodMismatch("", "first", fixed), null);
+  assert.equal(periodContains(fixed[1], "2026-12-22"), true);
 });

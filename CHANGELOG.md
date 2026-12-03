@@ -1,5 +1,39 @@
 # Registro modifiche
 
+## Non rilasciato — 3 dicembre 2026, scelta della lingua
+
+- Chi apriva l'app da un indirizzo con la lingua e poi ne sceglieva un'altra la perdeva alla visita successiva, e la pagina dichiarava la lingua sbagliata. Ora l'indirizzo vale solo all'apertura. Nessun cambio a dati o API. Non pubblicato.
+
+## Non rilasciato — 3 dicembre 2026, Impostazioni in quattro sezioni (fase 4)
+
+- Impostazioni divise in Scuola (semestri e materie), Aspetto (lingua, tema, movimento, installazione), Dati e backup, Account (nome, metodi d'accesso, uscita, dispositivi, sicurezza). «Esci e rimuovi la copia locale» è subito visibile in Account.
+- Il nome in basso a sinistra su computer e il cerchio con le iniziali su telefono aprono Account; «Impostazioni» e le azioni sulle materie aprono Scuola; il ritorno dalla conferma Google apre Account.
+- I semestri usano lo stesso menu con i tre punti delle materie (modifica, archivia o ripristina, elimina). La finestra ha un'altezza fissa, così le schede non si spostano cambiando sezione.
+- Tre testi nuovi e uno rimosso in it/de/fr/en. Nessun cambio a dati, permessi o API. Non pubblicato.
+
+## Non rilasciato — 3 dicembre 2026, Home, Voti e Agenda (fase 3)
+
+- Home: da 1100 px due colonne, scadenze a sinistra e voti, appunti e collegamenti a destra; sotto, una colonna nello stesso ordine. Scheda principale più bassa su telefono, righe con le stesse misure e titoli scaduti mai tagliati.
+- Voti: tutte le materie con la media sono sempre visibili e sostituiscono il selettore e il pannello richiudibile. Da 1100 px stanno accanto ai voti; sotto, stanno sopra e la scelta porta ai voti se sono fuori vista. «Appunti» è nell'intestazione della materia.
+- Agenda: il calendario ha la propria altezza e resta visibile scorrendo, l'elenco è più largo e le righe più basse. Fra 601 e 820 px l'elenco accanto al calendario era nascosto: ora compare sotto. Corretti l'uscita dallo schermo a 320 px e il testo tagliato nei filtri di Voti.
+- Nessun cambio a dati, calcoli, permessi o API; un testo non più usato rimosso dai quattro cataloghi. Non pubblicato.
+
+## Non rilasciato — 3 dicembre 2026, modifica delle voci (fase 2)
+
+- Voti, attività personali e assenze si possono modificare: toccando la riga (in Agenda il titolo) o dai tre punti. Si apre la stessa finestra dell'inserimento, già compilata.
+- Cambiano solo i campi della finestra: attività completate e periodo di attività e assenze restano come sono. Una voce eliminata nel frattempo in un'altra scheda non viene ricreata e compare un avviso.
+- Nelle righe di voti e assenze il cestino è diventato il menu con i tre punti (Modifica, Elimina). Le attività delle classi mantengono il loro percorso.
+- Cinque testi nuovi in it/de/fr/en. Nessun cambio a schema, API o calcoli. Non pubblicato.
+
+## Non rilasciato — 3 dicembre 2026, rifiniture dell'app dopo il login (fase 1)
+
+- Menu a tendina: bordo, sfondo e altezza (44 px) uguali agli altri campi, in chiaro e scuro. Prima il bordo prendeva il colore del testo e il testo era troppo in basso.
+- Finestre di inserimento del diario: Annulla e Salva restano visibili mentre si scorre, con gli errori di salvataggio accanto. Il selettore della lingua resta in Impostazioni.
+- Statistiche: barre orizzontali con il nome di tutte le materie; linea dell'andamento intera anche con animazioni ridotte dal sistema; grafico dell'andamento dentro la sua scheda su telefono.
+- Statistiche, «Materie a confronto»: il titolo occupa sempre tutta la riga e le due medie restano allineate, anche fra 600 e 980 px; colori più leggibili.
+- Voti: nelle schede delle medie i nomi comuni non si spezzano più a metà parola.
+- Nessun cambio a dati, calcoli, permessi o API. Non pubblicato.
+
 ## Non pubblicato — Avvisi di sicurezza nelle dipendenze di sviluppo
 
 - `cross-spawn` 7.1.2, `terser` 5.51.4 e override `ws` 8.23.1: audit di nuovo a zero. Nessuna dipendenza di produzione cambiata. [Dettagli](docs/DEPENDENCY-SECURITY-2026-10-10.md#aggiornamento--2-dicembre-2026).

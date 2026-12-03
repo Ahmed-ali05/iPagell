@@ -36,7 +36,7 @@ Il periodo del diario resta il contesto di Home, Agenda, Assenze e della registr
 
 Il nuovo voto mostra **Registra nel periodo**: puoi scegliere un periodo reale senza cambiare quello del diario. La data non riassegna il voto. Il filtro e la materia restano selezionati tornando dalle statistiche o annullando il form; il filtro è stato di questa sessione, non una preferenza sincronizzata. Il registro mostra provenienza e medie per periodo; la media annuale usa tutti i singoli voti con i loro pesi, non la media delle medie dei periodi. L’andamento è la media generale cumulativa dei risultati visualizzati; il simulatore usa lo stesso ambito ed è disponibile in Periodo/Anno, non nello storico multiennale.
 
-Lingua e tema si cambiano in **Impostazioni**: la lingua è in cima alla finestra, il tema in **Preferenze**. In Agenda calendario/elenco, origine delle attività, **Avvisi** e **Nuova attività** sono raccolti in una barra. In Voti scegli la **Materia** dal selettore; **Medie di tutte le materie** apre il confronto completo. Le righe di voti, assenze e agenda mantengono il pulsante di eliminazione; attività di classe e materie hanno i tre punti per modifica e rimozione. In Assenze **Modifica riferimento** apre il campo della soglia personale.
+Lingua e tema si cambiano in **Impostazioni → Aspetto**. Semestri e materie sono in **Scuola**; nome, uscita, dispositivi e sicurezza in **Account**. In Agenda calendario/elenco, origine delle attività, **Avvisi** e **Nuova attività** sono raccolti in una barra. In Voti vedi subito tutte le materie con la media: toccane una per vedere i suoi voti; **Appunti** è accanto al nome della materia. Per correggere un voto o un’assenza tocca la riga; per un’attività personale tocca il titolo. I tre punti di ogni riga contengono **Modifica** ed **Elimina**; per le attività di classe contengono le opzioni personali e la rimozione. In Assenze **Modifica riferimento** apre il campo della soglia personale.
 
 ### Elenco delle attività
 
@@ -100,7 +100,7 @@ Offline puoi usare la copia dell’ultimo account attivo, se già presente. Prim
 
 ## Backup e vecchi dati
 
-In **Impostazioni → Preferenze**, scegli **Esporta**. Il backup V3 contiene diario e preferenze, appunti personali, bozze e conflitti, bozze di classe e copie delle note condivise scritte da te. Le attività collegate diventano copie personali. Non include password, sessione, codice di recupero o inviti. Non pubblicarlo: non è cifrato. Se l'archivio remoto non è completamente leggibile, l'app chiede conferma per esportare una copia limitata al dispositivo.
+In **Impostazioni → Dati e backup**, scegli **Esporta**. Il backup V3 contiene diario e preferenze, appunti personali, bozze e conflitti, bozze di classe e copie delle note condivise scritte da te. Le attività collegate diventano copie personali. Non include password, sessione, codice di recupero o inviti. Non pubblicarlo: non è cifrato. Se l'archivio remoto non è completamente leggibile, l'app chiede conferma per esportare una copia limitata al dispositivo.
 
 Prima di **Importa**, esporta la situazione corrente e controlla account e file. L'app valida il contenuto e richiede conferma: sostituisce diario e preferenze, mentre aggiunge copie degli appunti con nuovi identificativi. Le note di classe importate diventano personali e possono richiedere una materia; non vengono pubblicate nella classe. Un'importazione interrotta può essere ripresa. I vecchi backup V1 riguardano solo il diario e mantengono gli appunti già presenti; V2 conserva i testi semplici, V3 anche il formato. Limite file: 24 MiB per V2/V3, 1.500.000 byte per V1. Restano i limiti del diario e delle note: un file valido può superare lo spazio disponibile nell'account. Per tornare indietro serve il backup precedente; non esiste un cestino.
 
@@ -112,7 +112,7 @@ Non cancellare dati del sito o disinstallare l’app per risolvere un errore pri
 
 **Password dimenticata?** richiede nome utente e codice di recupero. Dopo il ripristino conserva il nuovo codice: il precedente non funziona più. Le vecchie sessioni vengono invalidate. Senza password e codice non è disponibile un recupero assistito.
 
-In **Impostazioni → Preferenze → Sicurezza e gestione account** puoi cambiare password o eliminare l’account, confermando la password attuale. Il cambio password mantiene valido il codice di recupero e chiude le sessioni.
+In **Impostazioni → Account → Sicurezza e gestione account** puoi cambiare password o eliminare l’account, confermando la password attuale. Il cambio password mantiene valido il codice di recupero e chiude le sessioni.
 
 L'uscita rimuove la copia attiva del diario su quel browser. Se ci sono note o bozze pendenti, l'app lo segnala e offre l'uscita conservandole sul dispositivo per lo stesso account; esportale prima, soprattutto su un dispositivo condiviso. Non vengono rimosse le esportazioni scaricate o necessariamente ogni archivio storico. L'eliminazione dell'account cancella i dati correnti dal database applicativo, ma non può cancellare file esportati o copie offline su altri dispositivi.
 

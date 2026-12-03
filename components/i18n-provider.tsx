@@ -28,6 +28,7 @@ export function I18nProvider({
   const [locale, setCurrentLocale] = useState<Locale>(serverLocale);
   const [messages, setMessages] = useState<Messages>(serverMessages);
   const requestId = useRef(0);
+  const appliedUrlLocale = useRef<Locale | null>(null);
   function setLocale(next: Locale) {
     const currentRequest = ++requestId.current;
     try { saveLocale(localStorage, next); } catch { /* Private browsing can reject storage. */ }
@@ -45,6 +46,9 @@ export function I18nProvider({
   }
   useEffect(() => {
     if (explicitLocale || fixedLocale) {
+      // The address decides once: a later choice by the person must not be undone.
+      if (appliedUrlLocale.current === serverLocale) return;
+      appliedUrlLocale.current = serverLocale;
       if (explicitLocale) {
         try { saveLocale(localStorage, serverLocale); } catch { /* Keep the URL choice for this session. */ }
       }

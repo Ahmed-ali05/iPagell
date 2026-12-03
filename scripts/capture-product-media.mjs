@@ -125,8 +125,6 @@ try {
         };
         await full("home");
         await page.evaluate(clickText(messages[locale]["nav.grades"])); await wait(2000);
-        await page.evaluate(`document.querySelector("details.subject-averages")?.setAttribute("open", "")`); await wait(500);
-        console.log(await page.evaluate(`document.querySelector("details.subject-averages")?.outerHTML.replace(/<svg.*?<\\/svg>/g, "").slice(0, 1500)`));
         await full("grades");
         await page.go("/app");
         await page.evaluate(clickText(copy[locale].noteTitle)); await wait(2500);
@@ -154,7 +152,6 @@ try {
       await capture(heroRect, "overview", label);
       if (label === "mobile") {
         await page.evaluate(clickText(messages[locale]["nav.grades"])); await wait(2000);
-        await page.evaluate(`document.querySelector("details.subject-averages")?.setAttribute("open", "")`); await wait(500);
         await capture(rectOf(`document.querySelector(".grade-overview")`), "grades", "mobile");
         await page.go("/app");
         await page.evaluate(clickText(copy[locale].noteTitle)); await wait(2500);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { Archive, GraduationCap } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { generalAverage, gradeTrend, subjectAverage } from "@/lib/calculations";
@@ -10,6 +11,17 @@ import { ChevronLeft } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
 import { formatDate, formatNumber, selectPlural } from "@/lib/i18n";
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+// Room for the subject names beside the bars, and height per bar so every name fits on two lines.
+const subjectAxisWidth = 116;
+const subjectRowHeight = 42;
+
 export function StatsView({
   data,
   periods,
@@ -18,7 +30,7 @@ export function StatsView({
   historyAvailable,
   grades,
   goal,
-  reduceMotion = false,
+  reduceMotion: reduceMotionPreference = false,
   onAddGrade,
   onBackToGrades,
 }: {
@@ -34,17 +46,22 @@ export function StatsView({
   onBackToGrades: () => void;
 }) {
   const { t, locale } = useI18n();
+  // Recharts' "auto" leaves a zero-length dash on the line when the system reduces motion, so turn animations off explicitly.
+  const systemReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => false,
+  );
+  const reduceMotion = reduceMotionPreference || systemReducedMotion;
   const subjectData = data.subjects
     .map((subject) => ({
-      name:
-        subject.name.length > 10
-          ? `${subject.name.slice(0, 9)}…`
-          : subject.name,
+      id: subject.id,
       fullName: subject.name,
       media: Number((subjectAverage(subject, grades) ?? 0).toFixed(2)),
       fill: subject.color,
     }))
     .filter((item) => item.media > 0);
+  const subjectChartHeight = Math.max(150, subjectData.length * subjectRowHeight + 38);
   const trendData = gradeTrend(data.subjects, grades);
   const average = generalAverage(data.subjects, grades);
   const strongest = [...subjectData].sort((a, b) => compareGradeValues(b.media, a.media))[0];
@@ -89,35 +106,41 @@ export function StatsView({
               <h3>{t("stats.averageBySubject")}</h3>
             </div>
           </div>
-          <div className="chart-wrap">
+          <div className="chart-wrap subject-chart" style={{ height: subjectChartHeight }}>
             <ResponsiveContainer
               width="100%"
               height="100%"
               minWidth={0}
-              minHeight={270}
-              initialDimension={{ width: 640, height: 270 }}
+              initialDimension={{ width: 640, height: subjectChartHeight }}
             >
               <BarChart
                 data={subjectData}
-                margin={{ top: 10, right: 6, left: -22, bottom: 4 }}
+                layout="vertical"
+                margin={{ top: 4, right: 12, left: 0, bottom: 4 }}
               >
-                <CartesianGrid stroke="var(--line)" vertical={false} />
-                <XAxis
-                  dataKey="name"
-                  tick={{ fill: "var(--subtle)", fontSize: 11 }}
+                <CartesianGrid stroke="var(--line)" horizontal={false} />
+                <YAxis
+                  type="category"
+                  dataKey="id"
+                  tickFormatter={(id: string) => subjectData.find((item) => item.id === id)?.fullName ?? ""}
+                  interval={0}
+                  width={subjectAxisWidth}
+                  tick={{ fill: "var(--subtle)", fontSize: 12, width: subjectAxisWidth - 10, maxLines: 2 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <YAxis
+                <XAxis
+                  type="number"
                   domain={[CURRENT_GRADING_SYSTEM.values.minimum, CURRENT_GRADING_SYSTEM.values.maximum]}
                   ticks={CURRENT_GRADING_TICKS}
                   tick={{ fill: "var(--subtle)", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
-                <ReferenceLine y={CURRENT_GRADING_SYSTEM.passingValue} stroke="#e45c67" strokeDasharray="5 5" />
+                <ReferenceLine x={CURRENT_GRADING_SYSTEM.passingValue} stroke="#e45c67" strokeDasharray="5 5" />
                 <Tooltip
                   isAnimationActive={reduceMotion ? false : "auto"}
+                  labelFormatter={(id) => subjectData.find((item) => item.id === id)?.fullName ?? ""}
                   cursor={{ fill: "var(--accent-soft)" }}
                   contentStyle={{
                     borderRadius: 14,
@@ -126,7 +149,7 @@ export function StatsView({
                     color: "var(--ink)",
                   }}
                 />
-                <Bar isAnimationActive={reduceMotion ? false : "auto"} dataKey="media" radius={[8, 8, 3, 3]} fill="#0071e3" />
+                <Bar isAnimationActive={reduceMotion ? false : "auto"} dataKey="media" name={t("stats.averageBySubject")} radius={[3, 8, 8, 3]} maxBarSize={24} fill="#0071e3" />
               </BarChart>
             </ResponsiveContainer>
           </div>

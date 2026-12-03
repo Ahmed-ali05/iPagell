@@ -1,7 +1,8 @@
 "use client";
 
-import { Plus, Trash2, UserRoundCheck } from "lucide-react";
+import { Pencil, Plus, Trash2, UserRoundCheck } from "lucide-react";
 import type { Absence, Subject } from "@/types/domain";
+import { ActionMenu } from "@/components/action-menu";
 import { EmptyState } from "@/components/diary-empty-state";
 import { useI18n } from "@/components/i18n-provider";
 import { formatDate, formatNumber } from "@/lib/i18n";
@@ -12,6 +13,7 @@ export function AbsencesView({
   threshold,
   onThreshold,
   onAdd,
+  onEdit,
   onDelete,
 }: {
   items: Absence[];
@@ -19,6 +21,7 @@ export function AbsencesView({
   threshold: number;
   onThreshold: (value: number) => void;
   onAdd: () => void;
+  onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
   const { t, locale } = useI18n();
@@ -118,6 +121,8 @@ export function AbsencesView({
                     </small>
                   </div>
                   <div>
+                    <button type="button" className="row-edit" onClick={() => onEdit(item.id)}>
+                    <span className="sr-only">{t("entry.editAbsence")}, {formatDate(locale, item.date, { day: "numeric", month: "long" })}: </span>
                     <b>
                       {subjects.find((subject) => subject.id === item.subjectId)?.name ??
                         t("absence.unspecifiedSubject")}
@@ -132,9 +137,13 @@ export function AbsencesView({
                             : t("absence.unjustified")}
                       {item.note ? ` · ${item.note}` : ""}
                     </small>
+                    </button>
                   </div>
                   <strong>{formatNumber(locale, item.durationHours, { maximumFractionDigits: 1 })} {t("common.hoursShort")}</strong>
-                  <button className="icon-button subtle" onClick={()=>onDelete(item.id)} aria-label={t("absence.delete")}><Trash2 size={17}/></button>
+                  <ActionMenu label={t("common.moreFor", { name: formatDate(locale, item.date, { day: "numeric", month: "long" }) })} items={[
+                    { label: t("entry.editAbsence"), icon: Pencil, onSelect: () => onEdit(item.id) },
+                    { label: t("absence.delete"), icon: Trash2, danger: true, onSelect: () => onDelete(item.id) },
+                  ]} />
                 </article>
               ))
           ) : (

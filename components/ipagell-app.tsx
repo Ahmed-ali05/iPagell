@@ -11,12 +11,14 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleGauge,
+  CircleUserRound,
   Download,
   FileJson,
   GraduationCap,
   Home,
-  Layers3,
+  LogOut,
   ListFilter,
+  Palette,
   Pencil,
   Plus,
   Settings2,
@@ -24,6 +26,7 @@ import {
   Upload,
   UserRoundCheck,
   UsersRound,
+  TriangleAlert,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
@@ -52,7 +55,7 @@ import { ActionMenu } from "@/components/action-menu";
 import { AbsencesView } from "@/components/absences-view";
 import { StatsView } from "@/components/stats-view";
 import { GradeScopeFilter } from "@/components/grade-scope-filter";
-import { initialGradeScope, resolveGradeScope, scopeGrades, scopePeriods, type GradeScope } from "@/lib/grade-scope";
+import { initialGradeScope, overlappingPeriods, periodLongerThanYear, resolveGradeScope, scopeGrades, scopePeriods, type GradeScope } from "@/lib/grade-scope";
 import { EmptyState } from "@/components/diary-empty-state";
 import { AccountGate } from "@/components/account-gate";
 import { LanguageSelect, useI18n } from "@/components/i18n-provider";
@@ -132,6 +135,8 @@ const navKeys = { home: "common.home", agenda: "nav.agenda", grades: "nav.grades
 const uid = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
 const formatDate = (locale: Locale, date: string, options?: Intl.DateTimeFormatOptions) =>
   intlDate(locale, date, options ?? { weekday: "short", day: "numeric", month: "short" });
+// Periods can span two calendar years: always show the year.
+const periodDateFormat: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
 const formatLongDate = (locale: Locale, date: Date) =>
   intlDate(locale, date, { weekday: "long", day: "numeric", month: "long" });
 const gradeText = (locale: Locale, value: number | null) =>
@@ -231,11 +236,14 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
   const [modal, setModal] = useState<ModalType>(null);
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [editingSemester, setEditingSemester] = useState<Semester | null>(null);
+  const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
   // Back from a Google confirmation started in Settings: reopen them at the account.
   // The workspace mounts only in the browser, after the session loaded.
   const [reauthOutcome, setReauthOutcome] = useState<ReauthOutcome | null>(() =>
     typeof window === "undefined" ? null : parseReauthOutcome(new URL(window.location.href).searchParams.get("accesso")));
   const [settingsOpen, setSettingsOpen] = useState(() => reauthOutcome !== null);
+  const [settingsSection, setSettingsSection] = useState<SettingsSection>(() => reauthOutcome !== null ? "account" : "school");
+  const openSettings = (section: SettingsSection) => { setSettingsSection(section); setSettingsOpen(true); };
   useEffect(() => {
     // The outcome is read once; the flag leaves the address (also on reload).
     const url = new URL(window.location.href);
@@ -496,6 +504,10 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
     setEditingSubject(subject ?? null);
     setModal("subject");
   };
+  const openEntryEditor = (type: "grade" | "agenda" | "absence", id: string) => {
+    setEditingEntryId(id);
+    setModal(type);
+  };
   const openSemesterEditor = (semester?: Semester) => {
     setEditingSemester(semester ?? null);
     setModal("semester");
@@ -644,11 +656,11 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
             <span>{t(navKeys.absences)}</span>
           </button>
         </nav>
-        <button ref={desktopSettingsTriggerRef} className="settings-nav" onClick={() => setSettingsOpen(true)}>
+        <button ref={desktopSettingsTriggerRef} className="settings-nav" onClick={() => openSettings("school")}>
           <Settings2 size={19} /> {t("common.settings")}
         </button>
-        {/* The account chip is a second, familiar way into Settings (account, periods, preferences). */}
-        <button type="button" className="profile-chip" onClick={() => setSettingsOpen(true)} aria-label={`${preferences.studentName} · ${t("workspace.openSettings")}`}>
+        {/* The account chip opens Settings at the account. */}
+        <button type="button" className="profile-chip" onClick={() => openSettings("account")} aria-label={`${preferences.studentName} · ${t("workspace.openSettings")}`}>
           <span aria-hidden="true">{preferences.studentName.slice(0, 2).toUpperCase()}</span>
           <div aria-hidden="true">
             <b>{preferences.studentName}</b>
@@ -679,7 +691,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
               ref={settingsTriggerRef}
               className="account-avatar-button"
               aria-label={`${preferences.studentName} · ${t("workspace.openSettings")}`}
-              onClick={() => setSettingsOpen(true)}
+              onClick={() => openSettings("account")}
             >
               <span aria-hidden="true">{preferences.studentName.slice(0, 2).toUpperCase()}</span>
             </button>
@@ -767,7 +779,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
                 average={average}
                 onNavigate={navigate}
                 onAdd={setModal}
-                onManageSubjects={() => setSettingsOpen(true)}
+                onManageSubjects={() => openSettings("school")}
                 onOpenNotes={()=>openNotes()}
                 onNewNote={()=>openNotes("",true)}
                 recentNotes={notes.records}
@@ -788,6 +800,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
               goal={preferences.gradeGoal}
               onGoal={(gradeGoal) => savePreference({ gradeGoal })}
               onAdd={() => data.subjects.length ? setModal("grade") : openSubjectEditor()}
+              onEdit={(id) => openEntryEditor("grade", id)}
               onDelete={(id) =>
                 setRemoval({
                   title: t("grades.deletedTitle"),
@@ -815,6 +828,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
                 savePreference({ absenceThresholdHours })
               }
               onAdd={() => setModal("absence")}
+              onEdit={(id) => openEntryEditor("absence", id)}
               onDelete={(id) =>
                 setRemoval({
                   title: t("absence.deleteConfirm"),
@@ -854,6 +868,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
               focusItemId={agendaFocusId}
               subjects={data.subjects}
               onAdd={() => data.subjects.length ? setModal("agenda") : openSubjectEditor()}
+              onEdit={(id) => openEntryEditor("agenda", id)}
               onOpenNotes={(item)=>openNotes(item.subjectId,false,"",item.id)}
               onPersonal={setPersonalEvent}
               onToggle={(id) => {
@@ -910,7 +925,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
 
       <button
         className="mobile-avatar"
-        onClick={() => setSettingsOpen(true)}
+        onClick={() => openSettings("account")}
         aria-label={t("workspace.openSettings")}
       >
         <span>{preferences.studentName.slice(0, 2).toUpperCase()}</span>
@@ -936,12 +951,14 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
           setModal(null);
           setEditingSubject(null);
           setEditingSemester(null);
+          setEditingEntryId(null);
         }}
         data={data}
         semesterId={currentSemester.id}
         initialSubjectId={activeTab === "grades" || activeTab === "stats" ? selectedGradeSubjectId : undefined}
         editingSubject={editingSubject}
         editingSemester={editingSemester}
+        editingEntryId={editingEntryId}
         onRefresh={session.status === "device-conflict" ? async () => {
           await session.reload();
           const refreshed = session.getState();
@@ -953,11 +970,13 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
           setModal(null);
           setEditingSubject(null);
           setEditingSemester(null);
+          setEditingEntryId(null);
           toast.success(message);
         }}
       />
       <SettingsDialog
         open={settingsOpen}
+        section={settingsSection}
         fallbackFocusRef={settingsReturnFocusRef}
         onOpenChange={(open) => {
           setSettingsOpen(open);
@@ -1202,6 +1221,7 @@ function Dashboard({
 
   return (
     <div className={`dashboard-grid ${emptyDiary ? "empty-dashboard" : ""}`}>
+      <div className="dashboard-main">
       <section className="hero-card" style={subject ? { borderLeftColor: subject.color } : undefined}>
         <div className="hero-top">
           <span className="hero-label">{nextTest ? nextTest.kind === "test" ? t("home.nextTest") : t("home.nextTask") : t("home.agenda")}</span>
@@ -1213,8 +1233,10 @@ function Dashboard({
             <h2>{nextTest.title}</h2>
             {nextTest.shared && <span className="agenda-origin">{nextTest.shared.detachedAt ? t("home.personalOrigin", { className: nextTest.shared.event.className }) : t("home.classOrigin", { className: nextTest.shared.event.className })}</span>}
             <p>{titleCase(formatDate(locale, nextTest.dueAt, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))}</p>
-            <button onClick={() => onNavigate("agenda", nextTest.id)}><BookOpen size={18} /> {t("home.openActivity")}</button>
-            {subject&&<button className="secondary-action" onClick={()=>onSubjectNotes(subject.id)}>{t("notes.forSubject",{name:subject.name})}</button>}
+            <div className="hero-actions">
+              <button onClick={() => onNavigate("agenda", nextTest.id)}><BookOpen size={18} /> {t("home.openActivity")}</button>
+              {subject&&<button className="secondary-action" onClick={()=>onSubjectNotes(subject.id)}>{t("notes.forSubject",{name:subject.name})}</button>}
+            </div>
           </>
         ) : overdue.length ? (
           <div className="empty-hero">
@@ -1224,8 +1246,10 @@ function Dashboard({
           <div className="empty-hero">
             <h2>{emptyDiary ? t("home.start") : t("home.noUpcoming")}</h2>
             {emptyDiary && <p>{data.subjects.length ? t("home.firstValue") : t("home.firstSubjects")}</p>}
-            <button onClick={() => data.subjects.length ? onAdd("agenda") : onManageSubjects()}><Plus size={18} /> {data.subjects.length ? t("home.addActivity") : t("home.addSubjects")}</button>
-            {emptyDiary && data.subjects.length > 0 && <button className="secondary-action" onClick={() => onAdd("grade")}>{t("home.firstGrade")}</button>}
+            <div className="hero-actions">
+              <button onClick={() => data.subjects.length ? onAdd("agenda") : onManageSubjects()}><Plus size={18} /> {data.subjects.length ? t("home.addActivity") : t("home.addSubjects")}</button>
+              {emptyDiary && data.subjects.length > 0 && <button className="secondary-action" onClick={() => onAdd("grade")}>{t("home.firstGrade")}</button>}
+            </div>
           </div>
         )}
       </section>
@@ -1246,7 +1270,9 @@ function Dashboard({
           return <button className="activity-row" key={item.id} onClick={() => onNavigate("agenda", item.id)}><span className="subject-dot" style={{ background: itemSubject?.color ?? "var(--accent)" }} /><div><b>{item.title}</b><small>{itemSubject?.name ?? item.shared?.event.subject} · {formatDate(locale, item.dueAt)}</small></div><ChevronRight size={18} /></button>;
         })}
       </section>}
+      </div>
 
+      <div className="dashboard-side">
       {grades.length > 0 ? <button className="grade-summary" onClick={() => onNavigate("grades")}><span>{t("home.gradeSituation")}</span><strong>{t("home.average", { value: gradeText(locale, average) })}</strong><small>{selectPlural(locale, grades.length, t("home.gradeCountOne"), t("home.gradeCount", { count: grades.length }))} · {selectPlural(locale, gradedSubjects, t("home.subjectCountOne"), t("home.subjectCount", { count: gradedSubjects }))}</small><ChevronRight size={18} /></button> : !emptyDiary && <section className="grade-prompt"><div><b>{t("home.noGrades")}</b></div><button onClick={() => data.subjects.length ? onAdd("grade") : onManageSubjects()}>{data.subjects.length ? t("grades.add") : t("home.addSubject")}</button></section>}
       <section className="panel notes-home-card"><div className="panel-title"><div><h3>{t("notes.my")}</h3></div><BookOpen size={22}/></div>{recent.length>0&&<div className="notes-recent-list">{recent.map(record=>{const note=(record.draft??record.remote)!;return <button className="notes-recent-row" key={record.id} onClick={()=>onResumeNote(record.id)}><div><b>{note.title||t("notes.untitled")}</b><small>{data.subjects.find(s=>s.id===note.subjectId)?.name||note.subjectName||t("notes.chooseSubject")}</small></div><ChevronRight size={18}/></button>;})}</div>}<div className="notes-actions"><button className="soft-button" onClick={onOpenNotes}>{t("notes.viewAll")}</button><button className="primary-button" onClick={onNewNote}><Plus size={17}/>{t("notes.new")}</button></div></section>
       {/* Absences left the mobile bar; this quiet row keeps them reachable from Home on every screen size. */}
@@ -1255,6 +1281,7 @@ function Dashboard({
         <button className="dashboard-quiet-link" onClick={() => onNavigate("stats")}><BarChart3 size={18} aria-hidden="true" /><span>{t("nav.stats")}</span><ChevronRight size={18} aria-hidden="true" /></button>
         <button className="dashboard-quiet-link" onClick={onManageSubjects}><Settings2 size={18} aria-hidden="true" /><span>{t("common.settings")}</span><ChevronRight size={18} aria-hidden="true" /></button>
       </nav>
+      </div>
     </div>
   );
 }
@@ -1264,6 +1291,7 @@ function AgendaView({
   focusItemId,
   subjects,
   onAdd,
+  onEdit,
   onToggle,
   onDelete,
   onNotifications,
@@ -1276,6 +1304,7 @@ function AgendaView({
   focusItemId?: string | null;
   subjects: Subject[];
   onAdd: () => void;
+  onEdit: (id: string) => void;
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
   onNotifications: () => void;
@@ -1459,6 +1488,7 @@ function AgendaView({
                 }
                 subjects={subjects}
                 onToggle={onToggle}
+                onEdit={onEdit}
                 onDelete={onDelete}
                 onPersonal={onPersonal}
                 onOpenNotes={onOpenNotes}
@@ -1480,6 +1510,7 @@ function AgendaView({
             items={sorted}
             subjects={subjects}
             onToggle={onToggle}
+            onEdit={onEdit}
             onDelete={onDelete}
             onPersonal={onPersonal}
             onOpenNotes={onOpenNotes}
@@ -1506,6 +1537,7 @@ function GradesView({
   onSelectSubject,
   onGoal,
   onAdd,
+  onEdit,
   onDelete,
   onOpenStats,
   onOpenNotes,
@@ -1521,6 +1553,7 @@ function GradesView({
   onSelectSubject: (id: string) => void;
   onGoal: (value: number) => void;
   onAdd: () => void;
+  onEdit: (id: string) => void;
   onDelete: (id: string) => void;
   onOpenStats: () => void;
   onOpenNotes: (subjectId:string) => void;
@@ -1532,6 +1565,15 @@ function GradesView({
     .filter((grade) => grade.subjectId === subject?.id)
     .sort((a, b) => b.date.localeCompare(a.date));
   const average = subject ? subjectAverage(subject, grades) : null;
+  const register = useRef<HTMLElement>(null);
+  const showSubject = (id: string) => {
+    onSelectSubject(id);
+    // Where the grades sit under the subjects (phones), bring them into view; side by side nothing moves.
+    const top = register.current?.getBoundingClientRect().top ?? 0;
+    if (top < window.innerHeight * .6) return;
+    const reduced = document.documentElement.dataset.reduceMotion === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => register.current?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" }));
+  };
   const [target, setTarget] = useState(goal);
   const [nextType, setNextType] = useState("");
   // Keep the typed text so the field can be cleared or hold "0." while typing.
@@ -1575,19 +1617,8 @@ function GradesView({
           <button className="primary-button" onClick={onAdd}><Plus size={18} /> {subjects.length ? t("grades.add") : t("home.addSubject")}</button>
         </div>
       </div>
-      {!!subjects.length && <div className="subject-navigation">
-        <div>
-          <label htmlFor="grade-subject">{t("grades.chooseSubject")}</label>
-          <div className="subject-picker">
-            <NativeSelect id="grade-subject" value={subject?.id??""} onChange={event=>onSelectSubject(event.target.value)}>
-              {subjects.map(item=><NativeSelectOption key={item.id} value={item.id}>{item.name} · {gradeText(locale,subjectAverage(item,grades))}</NativeSelectOption>)}
-            </NativeSelect>
-            <button className="text-link" aria-label={t("notes.forSubject",{name:subject?.name??t("common.subject")})} onClick={()=>subject&&onOpenNotes(subject.id)}><BookOpen size={17}/>{t("notes.shortLabel")}</button>
-          </div>
-        </div>
-        <details className="subject-averages">
-          <summary>{t("grades.allAverages")}</summary>
-      <div className="grade-overview">
+      <div className="grades-board">
+      {!!subjects.length && <div className="grade-overview" role="group" aria-label={t("grades.allAverages")}>
         {subjects.map((item) => {
           const value = subjectAverage(item, grades);
           return (
@@ -1595,7 +1626,7 @@ function GradesView({
               className={item.id === subject?.id ? "selected" : ""}
               key={item.id}
               aria-pressed={item.id === subject?.id}
-              onClick={() => onSelectSubject(item.id)}
+              onClick={() => showSubject(item.id)}
             >
               <span style={{ background: item.color }}>
                 <BookOpen size={18} />
@@ -1613,17 +1644,16 @@ function GradesView({
             </button>
           );
         })}
-      </div>
-        </details>
       </div>}
       {subject ? (
         <div className={`grades-layout${simulatorOpen?" with-simulator":""}`}>
-          <section className="panel grades-register">
+          <section className="panel grades-register" ref={register}>
             <div className="panel-title">
               <div>
                 <h2>{subject.name}</h2>
                 <p className="scope-note">{t(selectPlural(locale, subjectGrades.length, "grades.countOne", "grades.countOther"), { count: intlNumber(locale, subjectGrades.length) })}</p>
               </div>
+              <button type="button" className="text-link register-notes" aria-label={t("notes.forSubject",{name:subject.name})} onClick={()=>onOpenNotes(subject.id)}><BookOpen size={17} aria-hidden="true"/>{t("notes.shortLabel")}</button>
               <div className="big-average" style={{ "--subject-color": subject.color } as React.CSSProperties}>
                 {gradeText(locale, average)}
               </div>
@@ -1644,6 +1674,8 @@ function GradesView({
                     {gradeText(locale, grade.value)}
                   </div>
                   <div>
+                    <button type="button" className="row-edit" onClick={() => onEdit(grade.id)}>
+                    <span className="sr-only">{t("entry.editGrade")} {gradeText(locale, grade.value)}: </span>
                     <b>{grade.note || typeName || t("common.grade")}</b>
                     <small>
                       {[
@@ -1652,9 +1684,13 @@ function GradesView({
                         periods.length > 1 ? semesters.find((period) => period.id === grade.semesterId)?.name : "",
                       ].filter(Boolean).join(" · ")}
                     </small>
+                    </button>
                   </div>
                   {grade.note && typeName ? <span>{typeName}</span> : <span aria-hidden="true" />}
-                  <button className="icon-button subtle" onClick={()=>onDelete(grade.id)} aria-label={t("grades.deleteItem", { value: gradeText(locale, grade.value), date })}><Trash2 size={17}/></button>
+                  <ActionMenu label={t("common.moreFor", { name: `${gradeText(locale, grade.value)} · ${date}` })} items={[
+                    { label: t("entry.editGrade"), icon: Pencil, onSelect: () => onEdit(grade.id) },
+                    { label: t("grades.deleteItem", { value: gradeText(locale, grade.value), date }), icon: Trash2, danger: true, onSelect: () => onDelete(grade.id) },
+                  ]} />
                 </article>
                 );
               })
@@ -1738,12 +1774,16 @@ function GradesView({
           title={t("grades.noSubject")}
         />
       )}
+      </div>
     </section>
   );
 }
 
+type SettingsSection = "school" | "appearance" | "data" | "account";
+
 function SettingsDialog({
   open,
+  section,
   fallbackFocusRef,
   onOpenChange,
   data,
@@ -1769,6 +1809,8 @@ function SettingsDialog({
   onBeforeReauth,
 }: {
   open: boolean;
+  /** Section shown when the dialog opens. */
+  section: SettingsSection;
   fallbackFocusRef: { readonly current: HTMLButtonElement | null };
   onOpenChange: (open: boolean) => void;
   data: SchoolData;
@@ -1800,22 +1842,71 @@ function SettingsDialog({
       <DialogContent className="settings-dialog" aria-describedby={undefined} fallbackFocusRef={fallbackFocusRef}>
         <DialogHeader>
           <DialogTitle>{t("common.settings")}</DialogTitle>
-          <LanguageSelect className="language-select" />
         </DialogHeader>
-        <Tabs defaultValue={reauthOutcome ? "preferences" : "subjects"} className="settings-tabs">
+        <Tabs defaultValue={section} className="settings-tabs">
           <TabsList className="settings-tablist">
-            <TabsTrigger value="subjects">
-              <Layers3 /> {t("settings.subjects")}
+            <TabsTrigger value="school">
+              <GraduationCap /> {t("settings.school")}
             </TabsTrigger>
-            <TabsTrigger value="periods">
-              <CalendarDays /> {t("settings.periods")}
+            <TabsTrigger value="appearance">
+              <Palette /> {t("settings.appearance")}
             </TabsTrigger>
-            <TabsTrigger value="preferences">
-              <Settings2 /> {t("settings.preferences")}
+            <TabsTrigger value="data">
+              <FileJson /> {t("settings.data")}
+            </TabsTrigger>
+            <TabsTrigger value="account">
+              <CircleUserRound /> {t("account.title")}
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="subjects" className="settings-section">
+          <TabsContent value="school" className="settings-section">
             <div className="settings-section-head">
+              <h3>{t("settings.periods")}</h3>
+              <button className="soft-button" onClick={onAddSemester}>
+                <Plus /> {t("entry.newSemester")}
+              </button>
+            </div>
+            <div className="settings-list">
+              {data.semesters.map((semester) => (
+                <article key={semester.id}>
+                  <span className="subject-icon">
+                    <CalendarDays />
+                  </span>
+                  <div>
+                    <b>
+                      {semester.name} {semester.archived && <em>{t("settings.archived")}</em>}
+                    </b>
+                    <small>
+                      {semester.schoolYear} · {formatDate(locale, semester.startDate, periodDateFormat)} –{" "}
+                      {formatDate(locale, semester.endDate, periodDateFormat)}
+                    </small>
+                    {(() => {
+                      const overlaps = overlappingPeriods(semester, data.semesters);
+                      const tooLong = periodLongerThanYear(semester);
+                      if (!overlaps.length && !tooLong) return null;
+                      return (
+                        <small className="period-warning">
+                          <TriangleAlert aria-hidden="true" />
+                          {[
+                            tooLong && t("entry.periodTooLong"),
+                            overlaps.length > 0 && t("settings.periodOverlaps", {
+                              periods: new Intl.ListFormat(locale, { type: "conjunction" })
+                                .format(overlaps.map((period) => `${period.name} · ${period.schoolYear}`)),
+                            }),
+                          ].filter(Boolean).join(" ")}
+                        </small>
+                      );
+                    })()}
+                  </div>
+                  <ActionMenu label={t("common.moreFor", { name: semester.name })} items={[
+                    { label: t("settings.editSemester", { name: semester.name }), icon: Pencil, onSelect: () => onEditSemester(semester) },
+                    { label: t(semester.archived ? "settings.restoreSemester" : "settings.archiveSemester"), icon: Archive, onSelect: () => onArchiveSemester(semester.id) },
+                    { label: t("settings.deleteSemester", { name: semester.name }), icon: Trash2, danger: true, onSelect: () => onDeleteSemester(semester.id) },
+                  ]} />
+                </article>
+              ))}
+            </div>
+            <div className="settings-section-head">
+              <h3>{t("settings.subjects")}</h3>
               <button className="primary-button small" onClick={onAddSubject}>
                 <Plus /> {t("settings.add")}
               </button>
@@ -1846,72 +1937,12 @@ function SettingsDialog({
               ))}
             </div>
           </TabsContent>
-          <TabsContent value="periods" className="settings-section">
-            <div className="settings-section-head">
-              <button className="primary-button small" onClick={onAddSemester}>
-                <Plus /> {t("entry.newSemester")}
-              </button>
-            </div>
-            <div className="settings-list">
-              {data.semesters.map((semester) => (
-                <article key={semester.id}>
-                  <span className="subject-icon">
-                    <CalendarDays />
-                  </span>
-                  <div>
-                    <b>
-                      {semester.name} {semester.archived && <em>{t("settings.archived")}</em>}
-                    </b>
-                    <small>
-                      {semester.schoolYear} · {formatDate(locale, semester.startDate)} –{" "}
-                      {formatDate(locale, semester.endDate)}
-                    </small>
-                  </div>
-                  <button
-                    className="icon-button"
-                    onClick={() => onEditSemester(semester)}
-                    aria-label={t("settings.editSemester", { name: semester.name })}
-                  >
-                    <Pencil />
-                  </button>
-                  <button
-                    className="icon-button"
-                    onClick={() => onArchiveSemester(semester.id)}
-                    aria-label={
-                      semester.archived
-                        ? t("settings.restoreSemester")
-                        : t("settings.archiveSemester")
-                    }
-                  >
-                    <Archive />
-                  </button>
-                  <button
-                    className="icon-button danger"
-                    onClick={() => onDeleteSemester(semester.id)}
-                    aria-label={t("settings.deleteSemester", { name: semester.name })}
-                  >
-                    <Trash2 />
-                  </button>
-                </article>
-              ))}
-            </div>
-          </TabsContent>
-          <TabsContent value="preferences" className="settings-section">
-            <InstallAppOffer placement="settings" />
+          <TabsContent value="appearance" className="settings-section">
             <div className="preference-row">
               <div>
-                <b>{t("settings.yourName")}</b>
+                <b>{t("locale.label")}</b>
               </div>
-              <input
-                aria-label={t("settings.yourName")}
-                defaultValue={preferences.studentName}
-                maxLength={120}
-                onBlur={(event) => {
-                  if (event.target.value.trim())
-                    onPreferences({ studentName: event.target.value.trim() });
-                  else event.target.value = preferences.studentName;
-                }}
-              />
+              <LanguageSelect className="settings-language" />
             </div>
             <div className="preference-row">
               <div>
@@ -1947,6 +1978,9 @@ function SettingsDialog({
                 }
               />
             </div>
+            <InstallAppOffer placement="settings" />
+          </TabsContent>
+          <TabsContent value="data" className="settings-section">
             <div className="backup-card">
               <FileJson />
               <div>
@@ -1983,12 +2017,29 @@ function SettingsDialog({
                 </details>
               </div>
             </div>
-            <AccountOverview username={accountHandle} method={accountMethod} />
             <div className="privacy-note">
               <CircleGauge /> {t("settings.privacyNote")}
             </div>
-            <button className="soft-button" onClick={onLogout}>
-              {t("settings.logoutRemoveCopy")}
+          </TabsContent>
+          <TabsContent value="account" className="settings-section">
+            <div className="preference-row">
+              <div>
+                <b>{t("settings.yourName")}</b>
+              </div>
+              <input
+                aria-label={t("settings.yourName")}
+                defaultValue={preferences.studentName}
+                maxLength={120}
+                onBlur={(event) => {
+                  if (event.target.value.trim())
+                    onPreferences({ studentName: event.target.value.trim() });
+                  else event.target.value = preferences.studentName;
+                }}
+              />
+            </div>
+            <AccountOverview username={accountHandle} method={accountMethod} />
+            <button className="soft-button settings-logout" onClick={onLogout}>
+              <LogOut /> {t("settings.logoutRemoveCopy")}
             </button>
             <AccountSessions userId={accountId} method={accountMethod} confirm={onConfirm} />
             <AccountSecurity
