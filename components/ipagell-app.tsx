@@ -11,12 +11,14 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleGauge,
+  CircleUserRound,
   Download,
   FileJson,
   GraduationCap,
   Home,
-  Layers3,
+  LogOut,
   ListFilter,
+  Palette,
   Pencil,
   Plus,
   Settings2,
@@ -240,6 +242,8 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
   const [reauthOutcome, setReauthOutcome] = useState<ReauthOutcome | null>(() =>
     typeof window === "undefined" ? null : parseReauthOutcome(new URL(window.location.href).searchParams.get("accesso")));
   const [settingsOpen, setSettingsOpen] = useState(() => reauthOutcome !== null);
+  const [settingsSection, setSettingsSection] = useState<SettingsSection>(() => reauthOutcome !== null ? "account" : "school");
+  const openSettings = (section: SettingsSection) => { setSettingsSection(section); setSettingsOpen(true); };
   useEffect(() => {
     // The outcome is read once; the flag leaves the address (also on reload).
     const url = new URL(window.location.href);
@@ -652,11 +656,11 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
             <span>{t(navKeys.absences)}</span>
           </button>
         </nav>
-        <button ref={desktopSettingsTriggerRef} className="settings-nav" onClick={() => setSettingsOpen(true)}>
+        <button ref={desktopSettingsTriggerRef} className="settings-nav" onClick={() => openSettings("school")}>
           <Settings2 size={19} /> {t("common.settings")}
         </button>
-        {/* The account chip is a second, familiar way into Settings (account, periods, preferences). */}
-        <button type="button" className="profile-chip" onClick={() => setSettingsOpen(true)} aria-label={`${preferences.studentName} · ${t("workspace.openSettings")}`}>
+        {/* The account chip opens Settings at the account. */}
+        <button type="button" className="profile-chip" onClick={() => openSettings("account")} aria-label={`${preferences.studentName} · ${t("workspace.openSettings")}`}>
           <span aria-hidden="true">{preferences.studentName.slice(0, 2).toUpperCase()}</span>
           <div aria-hidden="true">
             <b>{preferences.studentName}</b>
@@ -687,7 +691,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
               ref={settingsTriggerRef}
               className="account-avatar-button"
               aria-label={`${preferences.studentName} · ${t("workspace.openSettings")}`}
-              onClick={() => setSettingsOpen(true)}
+              onClick={() => openSettings("account")}
             >
               <span aria-hidden="true">{preferences.studentName.slice(0, 2).toUpperCase()}</span>
             </button>
@@ -775,7 +779,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
                 average={average}
                 onNavigate={navigate}
                 onAdd={setModal}
-                onManageSubjects={() => setSettingsOpen(true)}
+                onManageSubjects={() => openSettings("school")}
                 onOpenNotes={()=>openNotes()}
                 onNewNote={()=>openNotes("",true)}
                 recentNotes={notes.records}
@@ -921,7 +925,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
 
       <button
         className="mobile-avatar"
-        onClick={() => setSettingsOpen(true)}
+        onClick={() => openSettings("account")}
         aria-label={t("workspace.openSettings")}
       >
         <span>{preferences.studentName.slice(0, 2).toUpperCase()}</span>
@@ -972,6 +976,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
       />
       <SettingsDialog
         open={settingsOpen}
+        section={settingsSection}
         fallbackFocusRef={settingsReturnFocusRef}
         onOpenChange={(open) => {
           setSettingsOpen(open);
@@ -1774,8 +1779,11 @@ function GradesView({
   );
 }
 
+type SettingsSection = "school" | "appearance" | "data" | "account";
+
 function SettingsDialog({
   open,
+  section,
   fallbackFocusRef,
   onOpenChange,
   data,
@@ -1801,6 +1809,8 @@ function SettingsDialog({
   onBeforeReauth,
 }: {
   open: boolean;
+  /** Section shown when the dialog opens. */
+  section: SettingsSection;
   fallbackFocusRef: { readonly current: HTMLButtonElement | null };
   onOpenChange: (open: boolean) => void;
   data: SchoolData;
@@ -1832,55 +1842,26 @@ function SettingsDialog({
       <DialogContent className="settings-dialog" aria-describedby={undefined} fallbackFocusRef={fallbackFocusRef}>
         <DialogHeader>
           <DialogTitle>{t("common.settings")}</DialogTitle>
-          <LanguageSelect className="language-select" />
         </DialogHeader>
-        <Tabs defaultValue={reauthOutcome ? "preferences" : "subjects"} className="settings-tabs">
+        <Tabs defaultValue={section} className="settings-tabs">
           <TabsList className="settings-tablist">
-            <TabsTrigger value="subjects">
-              <Layers3 /> {t("settings.subjects")}
+            <TabsTrigger value="school">
+              <GraduationCap /> {t("settings.school")}
             </TabsTrigger>
-            <TabsTrigger value="periods">
-              <CalendarDays /> {t("settings.periods")}
+            <TabsTrigger value="appearance">
+              <Palette /> {t("settings.appearance")}
             </TabsTrigger>
-            <TabsTrigger value="preferences">
-              <Settings2 /> {t("settings.preferences")}
+            <TabsTrigger value="data">
+              <FileJson /> {t("settings.data")}
+            </TabsTrigger>
+            <TabsTrigger value="account">
+              <CircleUserRound /> {t("account.title")}
             </TabsTrigger>
           </TabsList>
-          <TabsContent value="subjects" className="settings-section">
+          <TabsContent value="school" className="settings-section">
             <div className="settings-section-head">
-              <button className="primary-button small" onClick={onAddSubject}>
-                <Plus /> {t("settings.add")}
-              </button>
-            </div>
-            <div className="settings-list">
-              {data.subjects.map((subject) => (
-                <article key={subject.id}>
-                  <span
-                    className="subject-icon"
-                    style={{
-                      background: `${subject.color}1f`,
-                      color: subject.color,
-                    }}
-                  >
-                    <BookOpen />
-                  </span>
-                  <div>
-                    <b>{subject.name}</b>
-                    {(subject.teacher || subject.coefficient !== 1) && <small>
-                      {[subject.teacher, subject.coefficient !== 1 ? t("settings.coefficient", { value: intlNumber(locale, subject.coefficient) }) : null].filter(Boolean).join(" · ")}
-                    </small>}
-                  </div>
-                  <ActionMenu label={t("common.moreFor",{name:subject.name})} items={[
-                    {label:t("settings.editSubject",{name:subject.name}),icon:Pencil,onSelect:()=>onEditSubject(subject)},
-                    {label:t("settings.deleteSubject",{name:subject.name}),icon:Trash2,danger:true,onSelect:()=>onDeleteSubject(subject.id)},
-                  ]}/>
-                </article>
-              ))}
-            </div>
-          </TabsContent>
-          <TabsContent value="periods" className="settings-section">
-            <div className="settings-section-head">
-              <button className="primary-button small" onClick={onAddSemester}>
+              <h3>{t("settings.periods")}</h3>
+              <button className="soft-button" onClick={onAddSemester}>
                 <Plus /> {t("entry.newSemester")}
               </button>
             </div>
@@ -1916,51 +1897,52 @@ function SettingsDialog({
                       );
                     })()}
                   </div>
-                  <button
-                    className="icon-button"
-                    onClick={() => onEditSemester(semester)}
-                    aria-label={t("settings.editSemester", { name: semester.name })}
+                  <ActionMenu label={t("common.moreFor", { name: semester.name })} items={[
+                    { label: t("settings.editSemester", { name: semester.name }), icon: Pencil, onSelect: () => onEditSemester(semester) },
+                    { label: t(semester.archived ? "settings.restoreSemester" : "settings.archiveSemester"), icon: Archive, onSelect: () => onArchiveSemester(semester.id) },
+                    { label: t("settings.deleteSemester", { name: semester.name }), icon: Trash2, danger: true, onSelect: () => onDeleteSemester(semester.id) },
+                  ]} />
+                </article>
+              ))}
+            </div>
+            <div className="settings-section-head">
+              <h3>{t("settings.subjects")}</h3>
+              <button className="primary-button small" onClick={onAddSubject}>
+                <Plus /> {t("settings.add")}
+              </button>
+            </div>
+            <div className="settings-list">
+              {data.subjects.map((subject) => (
+                <article key={subject.id}>
+                  <span
+                    className="subject-icon"
+                    style={{
+                      background: `${subject.color}1f`,
+                      color: subject.color,
+                    }}
                   >
-                    <Pencil />
-                  </button>
-                  <button
-                    className="icon-button"
-                    onClick={() => onArchiveSemester(semester.id)}
-                    aria-label={
-                      semester.archived
-                        ? t("settings.restoreSemester")
-                        : t("settings.archiveSemester")
-                    }
-                  >
-                    <Archive />
-                  </button>
-                  <button
-                    className="icon-button danger"
-                    onClick={() => onDeleteSemester(semester.id)}
-                    aria-label={t("settings.deleteSemester", { name: semester.name })}
-                  >
-                    <Trash2 />
-                  </button>
+                    <BookOpen />
+                  </span>
+                  <div>
+                    <b>{subject.name}</b>
+                    {(subject.teacher || subject.coefficient !== 1) && <small>
+                      {[subject.teacher, subject.coefficient !== 1 ? t("settings.coefficient", { value: intlNumber(locale, subject.coefficient) }) : null].filter(Boolean).join(" · ")}
+                    </small>}
+                  </div>
+                  <ActionMenu label={t("common.moreFor",{name:subject.name})} items={[
+                    {label:t("settings.editSubject",{name:subject.name}),icon:Pencil,onSelect:()=>onEditSubject(subject)},
+                    {label:t("settings.deleteSubject",{name:subject.name}),icon:Trash2,danger:true,onSelect:()=>onDeleteSubject(subject.id)},
+                  ]}/>
                 </article>
               ))}
             </div>
           </TabsContent>
-          <TabsContent value="preferences" className="settings-section">
-            <InstallAppOffer placement="settings" />
+          <TabsContent value="appearance" className="settings-section">
             <div className="preference-row">
               <div>
-                <b>{t("settings.yourName")}</b>
+                <b>{t("locale.label")}</b>
               </div>
-              <input
-                aria-label={t("settings.yourName")}
-                defaultValue={preferences.studentName}
-                maxLength={120}
-                onBlur={(event) => {
-                  if (event.target.value.trim())
-                    onPreferences({ studentName: event.target.value.trim() });
-                  else event.target.value = preferences.studentName;
-                }}
-              />
+              <LanguageSelect className="settings-language" />
             </div>
             <div className="preference-row">
               <div>
@@ -1996,6 +1978,9 @@ function SettingsDialog({
                 }
               />
             </div>
+            <InstallAppOffer placement="settings" />
+          </TabsContent>
+          <TabsContent value="data" className="settings-section">
             <div className="backup-card">
               <FileJson />
               <div>
@@ -2032,12 +2017,29 @@ function SettingsDialog({
                 </details>
               </div>
             </div>
-            <AccountOverview username={accountHandle} method={accountMethod} />
             <div className="privacy-note">
               <CircleGauge /> {t("settings.privacyNote")}
             </div>
-            <button className="soft-button" onClick={onLogout}>
-              {t("settings.logoutRemoveCopy")}
+          </TabsContent>
+          <TabsContent value="account" className="settings-section">
+            <div className="preference-row">
+              <div>
+                <b>{t("settings.yourName")}</b>
+              </div>
+              <input
+                aria-label={t("settings.yourName")}
+                defaultValue={preferences.studentName}
+                maxLength={120}
+                onBlur={(event) => {
+                  if (event.target.value.trim())
+                    onPreferences({ studentName: event.target.value.trim() });
+                  else event.target.value = preferences.studentName;
+                }}
+              />
+            </div>
+            <AccountOverview username={accountHandle} method={accountMethod} />
+            <button className="soft-button settings-logout" onClick={onLogout}>
+              <LogOut /> {t("settings.logoutRemoveCopy")}
             </button>
             <AccountSessions userId={accountId} method={accountMethod} confirm={onConfirm} />
             <AccountSecurity

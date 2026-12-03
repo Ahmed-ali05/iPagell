@@ -5,6 +5,10 @@
 Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Sites 29, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`; esiti in fondo al documento. Le prove dell’audit iniziale sotto fanno riferimento a Sites 27. Il successivo rilascio homepage Sites 30 è registrato in [Pubblicazione](DEPLOYMENT.md), senza una nuova verifica remota nel riordino documentale del 2 ottobre. Il precedente audit `c780569…`, le contraddizioni allora presenti e i risultati dei rilasci precedenti sono in VERIFICATION-HISTORY. Non vanno letti come affermazioni sul codice attuale.
 
 
+## Impostazioni in quattro sezioni (fase 4) — 3 dicembre 2026, solo locale
+
+Chrome headless sul server di sviluppo con account sintetici: le quattro sezioni a 320 (it/de/fr), 390, 601, 726, 820, 900 e 1280 px, tema scuro a 390 e 1280; testo al 200% simulato a 390. Schede con le frecce, apertura da menu, profilo, Home e ritorno Google simulato; archiviazione e ripristino di un semestre, cambio lingua, finestra di conferma dell'uscita. Non provati: uscita completata, esportazione e importazione, conferma Google reale, account Google, Safari, telefoni fisici, lettori di schermo, build aperta nel browser (solo compilata).
+
 ## Home, Voti e Agenda (fase 3) — 3 dicembre 2026, solo locale
 
 Chrome headless sul server di sviluppo con account sintetici: Home, Agenda e Voti a 320, 390, 601, 726, 820, 900, 1100, 1280 e 1440 px in lingue alternate (non ogni lingua a ogni larghezza), tema scuro a 390 e 1280; nessuna uscita dallo schermo né testo tagliato. Diario vuoto, nessuna materia, tocco emulato, testo al 200% simulato (nessuna uscita dallo schermo, ma a 390 px la voce «Calendario» supera il proprio pulsante di 15 px); scelta materia da tastiera, passaggio ad Appunti, simulatore aperto e calendario fisso nello scorrimento. Non provati: Safari, telefoni fisici, lettori di schermo, testo ingrandito dal sistema, build compilata aperta nel browser (solo compilata).

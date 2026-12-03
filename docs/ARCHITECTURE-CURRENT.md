@@ -37,6 +37,10 @@ Feedback di pressione limitato ai comandi pertinenti, transizioni coordinate di 
 
 `[data-slot="native-select"]` definisce bordo, sfondo e altezza in `app/globals-new.css`: le utility colore Tailwind non hanno una mappatura `@theme`. In `EntryDialog` il blocco `.entry-footer` tiene insieme azioni ed errori di salvataggio, fisso in basso solo se la finestra è alta più di 520 px. `StatsView` usa barre orizzontali con altezza legata al numero di materie e spegne le animazioni se le riduce l'account o il sistema. Solo interfaccia, non pubblicato.
 
+### Impostazioni — 3 dicembre 2026
+
+`SettingsDialog` riceve `section` (`school`, `appearance`, `data`, `account`), scelta da `openSettings()` in base al comando che la apre; `reauthOutcome` parte da `account`. La sezione scelta è solo stato UI. Contenuti, conferme e chiamate di `AccountOverview`, `AccountSessions`, `AccountSecurity`, backup e uscita non sono cambiati. Nelle Impostazioni i pannelli che i documenti precedenti collocano in «Preferenze» sono ora in Account o Dati e backup.
+
 ### Home, Voti e Agenda — 3 dicembre 2026
 
 Home divide `.dashboard-grid` in `.dashboard-main` (scadenze) e `.dashboard-side` (voti, appunti, collegamenti): due colonne da 1100 px, una sotto, sempre in ordine DOM; il diario vuoto resta a una colonna. In Voti `.grades-board` contiene `.grade-overview` (gruppo di pulsanti con `aria-pressed`) e il registro; `showSubject` scorre al registro solo se è fuori vista e senza animazione con Riduci movimento. In Agenda il riepilogo accanto al calendario è visibile a ogni larghezza; da 981 px il calendario è sticky. Su puntatore fine i collegamenti delle righe sono alti 32 px, al tocco 44 px.

@@ -1,5 +1,12 @@
 # Registro modifiche
 
+## Non rilasciato — 3 dicembre 2026, Impostazioni in quattro sezioni (fase 4)
+
+- Impostazioni divise in Scuola (semestri e materie), Aspetto (lingua, tema, movimento, installazione), Dati e backup, Account (nome, metodi d'accesso, uscita, dispositivi, sicurezza). «Esci e rimuovi la copia locale» è subito visibile in Account.
+- Il nome in basso a sinistra su computer e il cerchio con le iniziali su telefono aprono Account; «Impostazioni» e le azioni sulle materie aprono Scuola; il ritorno dalla conferma Google apre Account.
+- I semestri usano lo stesso menu con i tre punti delle materie (modifica, archivia o ripristina, elimina). La finestra ha un'altezza fissa, così le schede non si spostano cambiando sezione.
+- Tre testi nuovi e uno rimosso in it/de/fr/en. Nessun cambio a dati, permessi o API. Non pubblicato.
+
 ## Non rilasciato — 3 dicembre 2026, Home, Voti e Agenda (fase 3)
 
 - Home: da 1100 px due colonne, scadenze a sinistra e voti, appunti e collegamenti a destra; sotto, una colonna nello stesso ordine. Scheda principale più bassa su telefono, righe con le stesse misure e titoli scaduti mai tagliati.

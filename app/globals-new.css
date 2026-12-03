@@ -3292,3 +3292,38 @@ button.agenda-origin { min-height:32px; text-align:left; }
   .view-controls-actions > button { max-width:100%; white-space:normal; }
 }
 .module-view:has(> .agenda-tabs) { grid-template-columns:minmax(0,1fr); }
+
+/* Settings: four sections. A steady height keeps the tabs in place when the section changes. */
+.settings-dialog { height:min(88dvh,720px); }
+.settings-language { position:relative; display:block; min-width:0; }
+.settings-language > svg { position:absolute; left:13px; top:14px; color:var(--subtle); pointer-events:none; }
+.settings-language > select { width:100%; min-height:44px; padding:0 12px 0 38px; border:1px solid var(--input); border-radius:12px; background:var(--surface-solid); color:var(--ink); font:inherit; font-size:1rem; font-weight:400; }
+.settings-language > select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-color:var(--accent); }
+.settings-tablist { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.settings-section-head { justify-content:space-between; flex-wrap:wrap; gap:8px 12px; margin-bottom:8px; }
+.settings-section-head h3 { font-size:1.0625rem; line-height:1.3; }
+.settings-list + .settings-section-head { margin-top:28px; }
+.settings-list article { grid-template-columns:auto minmax(0,1fr) auto; }
+.settings-section > .preference-row:first-child { border-top:0; padding-top:4px; }
+.settings-section > .install-offer--settings { margin:16px 0 0; }
+.settings-section > .backup-card:first-child { margin-top:0; }
+.settings-logout { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:12px 0; text-align:left; white-space:normal; }
+.settings-logout svg { flex:none; width:18px; height:18px; }
+@media (max-width:640px) {
+  .settings-tablist { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .settings-tablist svg { display:block; }
+  .settings-tablist [data-slot="tabs-trigger"] { gap:7px; font-size:.875rem; }
+  .settings-logout { width:100%; justify-content:center; }
+}
+.settings-tabs { min-height:max-content; }
+.settings-tablist, .settings-section { flex:none; }
+.settings-tablist { background:rgba(118,118,128,.12)!important; }
+.settings-tablist [data-slot="tabs-trigger"] { color:var(--subtle); font-weight:600; }
+.settings-tablist [data-slot="tabs-trigger"][data-state="active"] { background:var(--surface-solid)!important; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.14); }
+[data-theme="dark"] .settings-tablist { background:rgba(118,118,128,.24)!important; }
+[data-theme="dark"] .settings-tablist [data-slot="tabs-trigger"][data-state="active"] { background:#3a3c4a!important; }
+.backup-card > div { display:grid; gap:10px; }
+.backup-card .legacy-backup { margin-top:0; }
+.backup-card .legacy-backup > .soft-button { justify-self:start; }
+.privacy-note { font-size:.875rem; line-height:1.5; }
+.security-settings p { overflow-wrap:anywhere; }
