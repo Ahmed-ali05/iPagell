@@ -6,11 +6,11 @@
 
 Audit del **1 ottobre 2026**. All'inizio dell'allineamento, 234 file applicativi, configurazioni, asset e manifest coincidevano byte per byte con la pubblicazione Sites **27**, sorgente `9535676a53a75f9ff52cf90a501435e1bcee40db`. La repository ora comprende anche documentazione aggiornata, inventario automatico, regole per artefatti locali e correzioni delle dipendenze rilevate dall'audit CI. Questi aggiornamenti, le dipendenze corrette e il primo ciclo ingresso/SEO sono stati pubblicati nella versione Sites **28**, sorgente `8fee251e1b942d3392ca92ab9381be4c0a6ae1c8`, come registrato nel [changelog](../CHANGELOG.md). Lo SHA Sites è il riferimento del rilascio, non uno SHA GitHub intercambiabile.
 
-Repository: `Ahmed-ali05/iPagell`, branch principale `main`. I metadati effettivi del checkout si leggono con `git status -sb` e `git log -1`; non mantenere uno SHA autoreferenziale nel testo. Il precedente audit e le sue aggiunte sono in [REPO-SNAPSHOT-HISTORY](archive/REPO-SNAPSHOT-HISTORY.md).
+Repository: `Ahmed-ali05/iPagell`, branch principale `main`. I metadati effettivi del checkout si leggono con `git status -sb` e `git log -1`; non mantenere uno SHA autoreferenziale nel testo. Il precedente audit e le sue aggiunte sono in REPO-SNAPSHOT-HISTORY.
 
 Sono stati letti manifest/lockfile, configurazioni, API, schema/migrazioni, sessione diario, storage e riconciliazione degli appunti, backup, componenti e script di verifica. Le guide non sostituiscono la lettura del codice. Stato remoto, dati utente e prove fisiche sono separati nella matrice.
 
-Il checkout comprende inoltre il [ciclo ingresso/SEO](improvement-2026-10-01/PLAN.md): landing più esplicita, setup progressivo e conferma identità che conserva il codice recupero se la rete fallisce. Google/Apple/email restano proposte; la consultazione annuale/storico è implementata, verificata e pubblicata in Sites **29** con prompt 09, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`. Il rapporto distingue questa patch dal rilascio Sites 28. Lo stato di pubblicazione del ciclo è nel relativo [rapporto](improvement-2026-10-01/VERIFICATION.md).
+Il checkout comprende inoltre il ciclo ingresso/SEO: landing più esplicita, setup progressivo e conferma identità che conserva il codice recupero se la rete fallisce. Google/Apple/email restano proposte; la consultazione annuale/storico è implementata, verificata e pubblicata in Sites **29** con prompt 09, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`. Il rapporto distingue questa patch dal rilascio Sites 28. Lo stato di pubblicazione del ciclo è nel relativo rapporto.
 
 Il 10 ottobre il checkout include anche la [semplificazione delle viste](UX-SIMPLIFICATION-2026-10-10.md), pubblicata in Sites 33: menu contestuali, lettura pulita, materia compatta, dettagli su richiesta e riquadri degli altri appunti della materia.
 
@@ -29,12 +29,12 @@ Il 10 ottobre il checkout include anche la [semplificazione delle viste](UX-SIMP
 
 Nelle viste dell’app non sono implementati spazio studio AI, OCR, upload materiali/R2, annunci, co-scrittura, chat, push programmati ad app chiusa o selezione di altri sistemi di voto. Il sistema corrente è `numeric-1-6`; lingua e scala non sono collegate.
 
-Dal 7 ottobre esiste il [laboratorio studio L1](SPAZIO-STUDIO-AI-L1.md), separato in `experiments/study-local`: import testo/PDF, fonti in memoria, ricerca testuale e benchmark embedding sintetico. Il successivo [L2](SPAZIO-STUDIO-AI-L2.md)
-aggiunge mappa manuale, archivio locale per profili sintetici, CAS, undo ed export/ripristino dedicato. Dall’8 ottobre il [banco L3](SPAZIO-STUDIO-AI-L3.md) aggiunge download generativo esplicito/verificato in OPFS, prompt/contratto delle proposte e confronto sequenziale; nessun generatore qualificato o scrittura AI nella mappa. La [ripresa diagnostica](SPAZIO-STUDIO-AI-RIPRESA.md) rettifica il criterio L1 e conserva nuove misure sintetiche e risposte finali L3 isolate. Lockfile, origine e build propri; nessun collegamento al diario/Appunti o al precache dell’app, nessuna pubblicazione.
+Dal 7 ottobre esiste il laboratorio studio L1, separato in `experiments/study-local`: import testo/PDF, fonti in memoria, ricerca testuale e benchmark embedding sintetico. Il successivo L2
+aggiunge mappa manuale, archivio locale per profili sintetici, CAS, undo ed export/ripristino dedicato. Dall’8 ottobre il banco L3 aggiunge download generativo esplicito/verificato in OPFS, prompt/contratto delle proposte e confronto sequenziale; nessun generatore qualificato o scrittura AI nella mappa. La ripresa diagnostica rettifica il criterio L1 e conserva nuove misure sintetiche e risposte finali L3 isolate. Lockfile, origine e build propri; nessun collegamento al diario/Appunti o al precache dell’app, nessuna pubblicazione.
 
 ## Mappa dei file
 
-Il 10 ottobre è stata predisposta anche la [sperimentazione Appunti da lezione](LEZIONI-LIVE-AI.md): analisi, piano, protocollo e area `experiments/lecture-notes` soltanto documentale. Ascolto, trascrizione e generazione non sono implementati; nessuna prova ASR, integrazione nell’app o pubblicazione.
+Il 10 ottobre è stata predisposta anche la sperimentazione Appunti da lezione: analisi, piano, protocollo e area `experiments/lecture-notes` soltanto documentale. Ascolto, trascrizione e generazione non sono implementati; nessuna prova ASR, integrazione nell’app o pubblicazione.
 
 | Area | File da leggere |
 |---|---|
@@ -55,7 +55,7 @@ Le viste dell'app sono stato client dentro `/app`, non route autonome. Appunti s
 
 ## Dati, versioni e limiti
 
-Quattro percorsi persistenti dell’account: snapshot diario, attività/sottoscrizioni di classe, appunti personali, appunti di classe. La revisione locale del 19 ottobre aggiunge una bozza pubblica separata in IndexedDB e lo stato temporaneo del calcolatore in sessionStorage; nessuno dei due viene sincronizzato con l’account. [Perimetro e verifiche](PUBLIC-SPACE-2026-10-19.md). Lo schema sorgente contiene **23 tabelle** e **10 migrazioni**: `0000`–`0006` identiche a Sites 39, `0007` espansione auth solo schema, `0008` bootstrap in modalità legacy e `0009` metadati delle sessioni (fase A, 25 novembre 2026). Le prime nove sono applicate al D1 di produzione `ipagell-live` dal 19 novembre 2026, stato `7/legacy`; la `0009` non ancora ([piano W8-B](improvement-2026-10-01/W8B-PIANO-CLOUDFLARE.md), [DEPLOYMENT](DEPLOYMENT.md)). L'[inventario](REPO-INVENTORY.md) elenca tutti i nomi e le API esportate e ne verifica automaticamente l'allineamento.
+Quattro percorsi persistenti dell’account: snapshot diario, attività/sottoscrizioni di classe, appunti personali, appunti di classe. La revisione locale del 19 ottobre aggiunge una bozza pubblica separata in IndexedDB e lo stato temporaneo del calcolatore in sessionStorage; nessuno dei due viene sincronizzato con l’account. [Perimetro e verifiche](PUBLIC-SPACE-2026-10-19.md). Lo schema sorgente contiene **23 tabelle** e **10 migrazioni**: `0000`–`0006` identiche a Sites 39, `0007` espansione auth solo schema, `0008` bootstrap in modalità legacy e `0009` metadati delle sessioni (fase A, 25 novembre 2026). Le prime nove sono applicate al D1 di produzione `ipagell-live` dal 19 novembre 2026, stato `7/legacy`; la `0009` non ancora (piano W8-B, [DEPLOYMENT](DEPLOYMENT.md)). L'[inventario](REPO-INVENTORY.md) elenca tutti i nomi e le API esportate e ne verifica automaticamente l'allineamento.
 
 Non confondere `SchoolData.version=1`, IndexedDB `ipagell-db`/`ipagell-notes-db` versione 2, backup V3, contratto Appunti 2, revisione dei dati, versione npm `0.1.0` e numero Sites di rilascio. `inFlight` è metadato locale per retry, escluso dal backup.
 
@@ -86,4 +86,4 @@ Sites **35** ha ripristinato la visibilità del toggle Riduci movimento, ma la b
 
 ## Account W8-A — 17 ottobre 2026, solo locale
 
-[Implementazione](improvement-2026-10-01/AUTH-COMPATIBILITY-W8A.md) e [preparazione](improvement-2026-10-01/W8A-RELEASE-PREPARATION.md): il candidato corrente separa le correzioni security dall’espansione 0007 rinviata, supporta lo schema Sites 39 senza bootstrap e conserva compatibilità con l’espansione solo nelle prove. Nessun provider o cutover operativo. La versione Sites 39, sorgente `a8cf046fe2cbe804cebdb80957e1ffa2c88893f1`, è stata riconfermata succeeded; questo candidato non è pubblicato.
+Implementazione e preparazione: il candidato corrente separa le correzioni security dall’espansione 0007 rinviata, supporta lo schema Sites 39 senza bootstrap e conserva compatibilità con l’espansione solo nelle prove. Nessun provider o cutover operativo. La versione Sites 39, sorgente `a8cf046fe2cbe804cebdb80957e1ffa2c88893f1`, è stata riconfermata succeeded; questo candidato non è pubblicato.

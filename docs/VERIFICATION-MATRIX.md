@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [Snapshot](REPO-SNAPSHOT.md) · [Architettura](ARCHITECTURE-CURRENT.md) · [Pubblicazione](DEPLOYMENT.md)
 
-Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Sites 29, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`; esiti in fondo al documento. Le prove dell’audit iniziale sotto fanno riferimento a Sites 27. Il successivo rilascio homepage Sites 30 è registrato in [Pubblicazione](DEPLOYMENT.md), senza una nuova verifica remota nel riordino documentale del 2 ottobre. Il precedente audit `c780569…`, le contraddizioni allora presenti e i risultati dei rilasci precedenti sono in [VERIFICATION-HISTORY](archive/VERIFICATION-HISTORY.md). Non vanno letti come affermazioni sul codice attuale.
+Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Sites 29, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`; esiti in fondo al documento. Le prove dell’audit iniziale sotto fanno riferimento a Sites 27. Il successivo rilascio homepage Sites 30 è registrato in [Pubblicazione](DEPLOYMENT.md), senza una nuova verifica remota nel riordino documentale del 2 ottobre. Il precedente audit `c780569…`, le contraddizioni allora presenti e i risultati dei rilasci precedenti sono in VERIFICATION-HISTORY. Non vanno letti come affermazioni sul codice attuale.
 
 
 ## Pannello Account (fase C) — 25 novembre 2026, pubblicato (Worker `d97b7254`)
@@ -27,7 +27,7 @@ Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Site
 
 ## Appunti da lezione — preparazione, 10 ottobre 2026
 
-[Analisi e confini](LEZIONI-LIVE-AI.md), [protocollo](lezioni-live-ai/EVALUATION.md) e `experiments/lecture-notes/README.md`. LN-00 è una preparazione documentale; le fasi successive non sono state eseguite.
+Analisi e confini, protocollo e `experiments/lecture-notes/README.md`. LN-00 è una preparazione documentale; le fasi successive non sono state eseguite.
 
 | Verifica | Evidenza e limite |
 |---|---|
@@ -177,28 +177,28 @@ Per questi punti non dichiarare completamento usando soltanto build, unit test, 
 
 ## Ciclo ingresso, SEO e pianificazione account/periodi — 1 ottobre 2026
 
-Il [rapporto del ciclo](improvement-2026-10-01/VERIFICATION.md) registra le nuove prove: 106 test, 146 controlli API locali, metadata SSR delle otto route pubbliche, sitemap/robots/noindex, primo voto, setup progressivo e recovery con rete interrotta e retry. Browser a 320/390 px e desktop 1440×900, Home chiaro/scuro, account sintetici ripuliti. Tre regressioni di sessione proteggono la conferma dell’identità prima di smontare il form. Queste prove sono locali. Pubblicazione Sites **28** conclusa con stato `succeeded`, deployment `appgdep_6abe63d2394c8191a6ee91547a4e3008`; nessun cambio a binding, accesso e domini. Il report distingue verifiche locali e risposta della piattaforma.
+Il rapporto del ciclo registra le nuove prove: 106 test, 146 controlli API locali, metadata SSR delle otto route pubbliche, sitemap/robots/noindex, primo voto, setup progressivo e recovery con rete interrotta e retry. Browser a 320/390 px e desktop 1440×900, Home chiaro/scuro, account sintetici ripuliti. Tre regressioni di sessione proteggono la conferma dell’identità prima di smontare il form. Queste prove sono locali. Pubblicazione Sites **28** conclusa con stato `succeeded`, deployment `appgdep_6abe63d2394c8191a6ee91547a4e3008`; nessun cambio a binding, accesso e domini. Il report distingue verifiche locali e risposta della piattaforma.
 
-Alla chiusura di Sites 28, Google/Apple/email e la vista della materia per anno/storico erano pianificati nel [programma e prompt](improvement-2026-10-01/PLAN.md). La revisione dei semestri aveva verificato che le materie erano già comuni ai periodi: il limite di allora era il filtro di Voti/Statistiche. La consultazione annuale/storico è stata poi implementata in Sites 29, nel ciclo PERIODS-01 riportato sotto; i provider restano pianificati. Nessun dato migrato né voto ufficiale annuale inferito.
+Alla chiusura di Sites 28, Google/Apple/email e la vista della materia per anno/storico erano pianificati nel programma e prompt. La revisione dei semestri aveva verificato che le materie erano già comuni ai periodi: il limite di allora era il filtro di Voti/Statistiche. La consultazione annuale/storico è stata poi implementata in Sites 29, nel ciclo PERIODS-01 riportato sotto; i provider restano pianificati. Nessun dato migrato né voto ufficiale annuale inferito.
 
 
 ## Pianificazione multi-sistema — 1 ottobre 2026
 
-Aggiunta l’[analisi dedicata](improvement-2026-10-01/GRADING-EXTENSION-AUDIT.md), riutilizzando le ricerche iniziali e verificando tipi, calcoli, UI, schema strict, persistenza e backup. Fonti scolastiche primarie consultate per le famiglie candidate; cinque prompt (10–14) aggiunti al programma. Controlli documentali nel rapporto del ciclo. Non sono stati implementati nuovi preset, contratti o migrazioni; al momento di questa pianificazione il rilascio documentato era Sites 28 e il sistema `numeric-1-6`. Il successivo Sites 29 cambia la consultazione, non la scala.
+Aggiunta l’analisi dedicata, riutilizzando le ricerche iniziali e verificando tipi, calcoli, UI, schema strict, persistenza e backup. Fonti scolastiche primarie consultate per le famiglie candidate; cinque prompt (10–14) aggiunti al programma. Controlli documentali nel rapporto del ciclo. Non sono stati implementati nuovi preset, contratti o migrazioni; al momento di questa pianificazione il rilascio documentato era Sites 28 e il sistema `numeric-1-6`. Il successivo Sites 29 cambia la consultazione, non la scala.
 
 
 ## PERIODS-01 — consultazione annuale e storico
 
-Il [rapporto del programma](improvement-2026-10-01/VERIFICATION.md) distingue la nuova patch da Sites 28: 115 test, 146 verifiche API locali, journey annuale/storico con corrente vuoto, omonimi/archiviati, destinazione esplicita e annullamento, quattro lingue, desktop e 320/390 px chiaro/scuro. Nessuna migrazione o nuova scala. Pubblicazione Sites **29** succeeded, deployment `appgdep_6abe8ea156008191bdddc2141ffb5162`; fonte, version ID e controllo domini nel rapporto. Residui device fisici e verifica utenti restano aperti.
+Il rapporto del programma distingue la nuova patch da Sites 28: 115 test, 146 verifiche API locali, journey annuale/storico con corrente vuoto, omonimi/archiviati, destinazione esplicita e annullamento, quattro lingue, desktop e 320/390 px chiaro/scuro. Nessuna migrazione o nuova scala. Pubblicazione Sites **29** succeeded, deployment `appgdep_6abe8ea156008191bdddc2141ffb5162`; fonte, version ID e controllo domini nel rapporto. Residui device fisici e verifica utenti restano aperti.
 
 
 ## IDENTITY-ARCH-01 / W7 — architettura, senza implementazione
 
-Decisione/revisione del prompt 04 nell’[audit account](improvement-2026-10-01/AUTH-PRODUCT-AUDIT.md), esiti nel [rapporto](improvement-2026-10-01/VERIFICATION.md). Codice/schema/IndexedDB/proprietà classi verificati in sola lettura; reviewer separato Sol high. Una prova SQLite in memoria non valida D1: Miniflare locale fermato da sandbox socket prima SQL, provider e callback/SameSite non provati. Produzione 29 e domini/TLS riconfermati via connettore, nessun dato utente letto. Nessuna migrazione, adapter o provider implementato, nessun deploy; W7 chiuso solo come architettura, W8/W9 pianificati con gate dichiarati. Preferenza modelli aggiornata: Sol 6.1 high, Astra solo dopo approvazione esplicita in extremis.
+Decisione/revisione del prompt 04 nell’audit account, esiti nel rapporto. Codice/schema/IndexedDB/proprietà classi verificati in sola lettura; reviewer separato Sol high. Una prova SQLite in memoria non valida D1: Miniflare locale fermato da sandbox socket prima SQL, provider e callback/SameSite non provati. Produzione 29 e domini/TLS riconfermati via connettore, nessun dato utente letto. Nessuna migrazione, adapter o provider implementato, nessun deploy; W7 chiuso solo come architettura, W8/W9 pianificati con gate dichiarati. Preferenza modelli aggiornata: Sol 6.1 high, Astra solo dopo approvazione esplicita in extremis.
 
 ## Spazio Studio L0 — 7 ottobre 2026
 
-Preparazione documentale nel [rapporto L0](SPAZIO-STUDIO-AI-L0.md), collegata a [fattibilità](SPAZIO-STUDIO-AI-LOCALE.md) e [prompt](SPAZIO-STUDIO-AI-PROMPTS.md). Nessuna funzionalità AI implementata o pubblicata.
+Preparazione documentale nel rapporto L0, collegata a fattibilità e prompt. Nessuna funzionalità AI implementata o pubblicata.
 
 | Verifica | Evidenza osservata e limite |
 |---|---|
@@ -213,7 +213,7 @@ La parte testuale/manuale può proseguire. Benchmark AI subordinato alla qualifi
 
 ## Spazio Studio L1 — 7 ottobre 2026
 
-Implementazione ed evidenze nel [rapporto L1](SPAZIO-STUDIO-AI-L1.md); sorgenti/istruzioni nel
+Implementazione ed evidenze nel rapporto L1; sorgenti/istruzioni nel
 `experiments/study-local/README.md`. Prova isolata, nessuna pubblicazione o account reale.
 
 | Verifica | Esito e limite |
@@ -230,7 +230,7 @@ Implementazione ed evidenze nel [rapporto L1](SPAZIO-STUDIO-AI-L1.md); sorgenti/
 
 ## Spazio Studio L2 — 7 ottobre 2026
 
-Contratto e decisioni nel [rapporto L2](SPAZIO-STUDIO-AI-L2.md). Solo laboratorio separato;
+Contratto e decisioni nel rapporto L2. Solo laboratorio separato;
 nessun account reale, servizio remoto, modifica D1 o pubblicazione.
 
 | Verifica | Esito e limite |
@@ -245,7 +245,7 @@ nessun account reale, servizio remoto, modifica D1 o pubblicazione.
 
 ## Spazio Studio L3 — 8 ottobre 2026
 
-Banco e limiti nel [rapporto L3](SPAZIO-STUDIO-AI-L3.md). Solo laboratorio locale; nessuna
+Banco e limiti nel rapporto L3. Solo laboratorio locale; nessuna
 scrittura generativa nell’archivio L2, integrazione o pubblicazione.
 
 | Verifica | Evidenza e limite |
@@ -261,7 +261,7 @@ scrittura generativa nell’archivio L2, integrazione o pubblicazione.
 
 ## Spazio Studio — ripresa diagnostica, 8 ottobre 2026
 
-[Evidenze e decisione](SPAZIO-STUDIO-AI-RIPRESA.md); risultati storici conservati, criterio
+Evidenze e decisione; risultati storici conservati, criterio
 L1 +5pp rettificato perché impossibile da 96,875%.
 
 | Verifica | Esito |
@@ -276,16 +276,16 @@ L1 +5pp rettificato perché impossibile da 96,875%.
 
 ## W8-A — 17 ottobre 2026, ambiente locale isolato
 
-[Rapporto, fonti e gate](improvement-2026-10-01/AUTH-COMPATIBILITY-W8A.md). Espansione 0007, adattatore legacy/credentials e correzioni security: `npm run check` con 135 test, 8 test D1 dedicati (contenitore incluso), 146 controlli API e build/precache passati. Migrazioni Wrangler applicate soltanto al nuovo D1 locale sintetico in /private/tmp. Browser build finale: login/Home/moduli sicurezza/logout in italiano, scuro, 591×853; account ripulito. Revisione separata Sol high senza blocchi individuati. Nessuna prova provider/cutover operativo/restore o sui device fisici, nessun accesso ai DB remoti o deploy. La rimozione delle colonne nella fixture D1 verifica l’adattatore e non consegna una 0008 di rollout. Checkout preesistente preservato; l’esito W7 «pulito / Sites 29» resta storico.
+Rapporto, fonti e gate. Espansione 0007, adattatore legacy/credentials e correzioni security: `npm run check` con 135 test, 8 test D1 dedicati (contenitore incluso), 146 controlli API e build/precache passati. Migrazioni Wrangler applicate soltanto al nuovo D1 locale sintetico in /private/tmp. Browser build finale: login/Home/moduli sicurezza/logout in italiano, scuro, 591×853; account ripulito. Revisione separata Sol high senza blocchi individuati. Nessuna prova provider/cutover operativo/restore o sui device fisici, nessun accesso ai DB remoti o deploy. La rimozione delle colonne nella fixture D1 verifica l’adattatore e non consegna una 0008 di rollout. Checkout preesistente preservato; l’esito W7 «pulito / Sites 29» resta storico.
 
 ## W8-A — separazione operazioni e restore locale, 17 ottobre 2026
 
-[Runbook](../operations/w8a/RUNBOOK.md) e [rapporto aggiornato](improvement-2026-10-01/W8A-RELEASE-PREPARATION.md): 0007 solo schema, bootstrap esplicito e copia opzionale paginata separati; auth resta fenced senza bootstrap. 10 test D1 dedicati passati. Export/restore Wrangler locale pre/post espansione: 15/23 tabelle, 45/89 oggetti schema, tutte le righe, FK, password, sequenze e fence verificate; DB sorgente invariato. Primo import del dump completo fallito per ordine FK; corretto creando schema prima dei dati e trigger dopo. Metadati Sites riconfermano 39/succeeded, DB con le sole 15 tabelle legacy visibili senza troncamenti, domini/TLS attivi; nessuna riga utente letta. Nessun ambiente di prova iPagell disponibile nell’elenco dei Site posseduti. Non esposti dal connettore SQL amministrativo, export/import o restore: gate gestito HTTPS ancora aperto; nessun deploy autorizzato/eseguito.
+Runbook e rapporto aggiornato: 0007 solo schema, bootstrap esplicito e copia opzionale paginata separati; auth resta fenced senza bootstrap. 10 test D1 dedicati passati. Export/restore Wrangler locale pre/post espansione: 15/23 tabelle, 45/89 oggetti schema, tutte le righe, FK, password, sequenze e fence verificate; DB sorgente invariato. Primo import del dump completo fallito per ordine FK; corretto creando schema prima dei dati e trigger dopo. Metadati Sites riconfermano 39/succeeded, DB con le sole 15 tabelle legacy visibili senza troncamenti, domini/TLS attivi; nessuna riga utente letta. Nessun ambiente di prova iPagell disponibile nell’elenco dei Site posseduti. Non esposti dal connettore SQL amministrativo, export/import o restore: gate gestito HTTPS ancora aperto; nessun deploy autorizzato/eseguito.
 
 ## W8-A — qualifica canale Sites da cd38d40, 17 ottobre 2026
 
-[Qualifica](../operations/w8a/PLATFORM-QUALIFICATION.md) e [prove strutturate](../operations/w8a/evidence/sites-channel-20261017/observations.json): 25 strumenti Sites esposti e riferimenti storage esaminati, nessun SQL amministrativo/backup/restore isolato disponibile in questa superficie. Ricerca integrazioni senza un canale aggiuntivo pertinente; capacità interne dell’operatore non escluse. Produzione riconfermata Sites 39/succeeded, sorgente `a8cf046fe2cbe804cebdb80957e1ffa2c88893f1`, pubblico, domini/TLS active, DB con 15 tabelle legacy e nessuna omissione; nessuna riga letta. L’utente autorizza ora soltanto creazione e deploy di un ambiente di prova privato distinto con DB dedicato e dati sintetici. Canale amministrativo mancante: blocco mantenuto, nessuna creazione/deploy o SQL remoto; HTTPS/bootstrap/backup/restore isolati non eseguiti. Nessuna nuova prova locale come sostituto. Occorre l’intervento del responsabile Sites descritto nella [richiesta operativa aggiornata](../operations/w8a/PLATFORM-REQUEST.md), non inviata.
+Qualifica e prove strutturate: 25 strumenti Sites esposti e riferimenti storage esaminati, nessun SQL amministrativo/backup/restore isolato disponibile in questa superficie. Ricerca integrazioni senza un canale aggiuntivo pertinente; capacità interne dell’operatore non escluse. Produzione riconfermata Sites 39/succeeded, sorgente `a8cf046fe2cbe804cebdb80957e1ffa2c88893f1`, pubblico, domini/TLS active, DB con 15 tabelle legacy e nessuna omissione; nessuna riga letta. L’utente autorizza ora soltanto creazione e deploy di un ambiente di prova privato distinto con DB dedicato e dati sintetici. Canale amministrativo mancante: blocco mantenuto, nessuna creazione/deploy o SQL remoto; HTTPS/bootstrap/backup/restore isolati non eseguiti. Nessuna nuova prova locale come sostituto. Occorre l’intervento del responsabile Sites descritto nella richiesta operativa aggiornata, non inviata.
 
 ## W8-A security — schema invariato e prova Sites privata, 17 ottobre 2026
 
-[Rapporto corrente](improvement-2026-10-01/W8A-RELEASE-PREPARATION.md) e [prove](../operations/w8a/evidence/security-no-migration-20261017/README.md): sicurezza separata dalla 0007, ora rinviata fuori dal runner; schema/journal/SQL attivi coincidono con Sites 39. 137 test app, 15 test D1, 146 API locali, build e doc passati. Nuovo Site privato distinto con binding DB inizialmente vuoto: baseline 1 → candidato 2 → rollback 1 → candidato 2, tutti succeeded. Login, cambio password, recupero/revoca, stesso ID/diario/nota verificati via HTTPS; account sintetici eliminati, tabelle fixture vuote. Produzione ancora Sites 39 e invariata. È rollback Worker su DB invariato, non backup/restore DB; gate amministrativo conservato per l’espansione futura. Nessuna 0008, cutover o provider.
+Rapporto corrente e prove: sicurezza separata dalla 0007, ora rinviata fuori dal runner; schema/journal/SQL attivi coincidono con Sites 39. 137 test app, 15 test D1, 146 API locali, build e doc passati. Nuovo Site privato distinto con binding DB inizialmente vuoto: baseline 1 → candidato 2 → rollback 1 → candidato 2, tutti succeeded. Login, cambio password, recupero/revoca, stesso ID/diario/nota verificati via HTTPS; account sintetici eliminati, tabelle fixture vuote. Produzione ancora Sites 39 e invariata. È rollback Worker su DB invariato, non backup/restore DB; gate amministrativo conservato per l’espansione futura. Nessuna 0008, cutover o provider.

@@ -32,10 +32,14 @@ Skill complementari, da usare quando la richiesta lo giustifica (in caso di conf
 
 Ogni skill esterna ha una sezione «Adattamento iPagell» che prevale sul testo originale. In Claude Code le stesse skill sono disponibili anche come comandi (per esempio `/microinteractions`) tramite collegamenti simbolici in `.claude/skills/`; i file da modificare restano quelli in `.agents/skills/`.
 
+## Documenti interni
+
+Questa repository è pubblica. Analisi legali, strategia, ricerche, piani, dati di utilizzo, storia dei rilasci e configurazione di sicurezza dell'hosting vanno nella repository privata dei documenti interni, mai qui. I nomi di questi documenti possono comparire senza collegamento nei testi più vecchi.
+
 # Produzione e pubblicazione
 
 - La produzione richiesta con «deploy» o «pubblica» è **https://ipagell.website**.
 - Dal 16 novembre 2026 la produzione passa da OpenAI Sites (abbonamento non più attivo) all'account Cloudflare del proprietario: Worker `ipagell` con D1 `ipagell-live` (binding `DB`, giurisdizione UE), configurati in `wrangler.jsonc`. Si pubblica con `npm run deploy:cloudflare` dopo `npx wrangler login`. Non usare più il flusso Sites né `.openai/hosting.json` per i rilasci.
-- `ipagell.website` e `www` sono Custom Domains del Worker (zona Cloudflare del proprietario; dominio registrato su GoDaddy). Indirizzo tecnico: `https://ipagell.ahmedbasto59.workers.dev`. Dettagli in `docs/DEPLOYMENT.md`.
+- `ipagell.website` e `www` sono Custom Domains del Worker (zona Cloudflare del proprietario; dominio registrato su GoDaddy). Dettagli in `docs/DEPLOYMENT.md`.
 - I dati del D1 Sites non sono esportabili da qui: gli utenti li trasferiscono con il backup JSON dell'app (esporta sul vecchio sito, importa sul nuovo dopo una nuova registrazione).
 - Flusso per sviluppatori e pubblicazione: `docs/DEPLOYMENT.md`. Non dichiarare pubblicato il sito dopo una sola build o un push GitHub.

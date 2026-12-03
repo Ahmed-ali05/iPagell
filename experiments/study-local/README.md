@@ -1,7 +1,7 @@
 # Laboratorio locale dello Spazio Studio (L1 + L2 + L3)
 
 Prova separata dall'app iPagell. Non è una route applicativa né una funzione pubblicata.
-Decisioni e risultati: [rapporto L1](../../docs/SPAZIO-STUDIO-AI-L1.md) e [rapporto L2](../../docs/SPAZIO-STUDIO-AI-L2.md).
+Decisioni e risultati: rapporto L1 e rapporto L2.
 
 Con Node >= 22.13 e le dipendenze principali già installate:
 
@@ -92,7 +92,7 @@ stato acquisito dallo strumento: verificato il recupero alternativo tramite JSON
 
 ## Banco generativo L3
 
-[Rapporto e residui](../../docs/SPAZIO-STUDIO-AI-L3.md). Verificare dispositivo/spazio, poi
+Rapporto e residui. Verificare dispositivo/spazio, poi
 comando esplicito per 2.008.432.640 byte E2B da Hugging Face (revisione/hash fissati).
 OPFS con riserva 4.083.974.144 byte e verifica incrementale, senza buffer JS integrale.
 Nessun download all’apertura; rimozione pesi separata dall’archivio delle mappe.
@@ -106,7 +106,7 @@ generatore qualificato, accettazione nella mappa e L4 sospesi.
 
 ## Diagnosi sintetica e ripresa (8 ottobre)
 
-[Rapporto aggiornato](../../docs/SPAZIO-STUDIO-AI-RIPRESA.md): criterio L1 rettificato,
+Rapporto aggiornato: criterio L1 rettificato,
 risposte effettive E2B, varianti motivate e confronto v3. I report storici sono conservati.
 Prompt corrente `study-proposals-prompt-v3-alias`; contratto finale `study-proposals-v1`
 invariato. Alias per richiesta riconvertiti e sottoposti a validazione canonica finale.

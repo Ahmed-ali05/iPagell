@@ -134,12 +134,11 @@ Most of the technical documentation is written in Italian.
 | [Grading system](docs/GRADING-SYSTEM.md) | The 1–6 scale, formulas and what is not supported yet |
 | [Internationalisation](docs/I18N.md) | Catalogues, locales and localised public routes |
 | [Maintenance](docs/MANUTENZIONE.md) | Local setup, tests, builds, migrations and incidents |
-| [Product plan](docs/PRODOTTO.md) | Priorities, known limits and release criteria |
 | [Changelog](CHANGELOG.md) | Release notes |
 
 ## Project status
 
-iPagell is an early release that is live and in use. Known limits, stated plainly: there is no end-to-end encryption, reminders only fire while the app is open, and installation on iOS is not certified. Open work is tracked in the [product plan](docs/PRODOTTO.md), and the [verification matrix](docs/VERIFICATION-MATRIX.md) separates what is implemented, tested and running in production.
+iPagell is an early release that is live and in use. Known limits, stated plainly: there is no end-to-end encryption, reminders only fire while the app is open, and installation on iOS is not certified. The [verification matrix](docs/VERIFICATION-MATRIX.md) separates what is implemented, tested and running in production.
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [Appunti](APPUNTI-SPEC.md) · [Formato](../lib/notes/format.ts) · [Verifiche](VERIFICATION-MATRIX.md)
 
-Aggiornamento: **1 ottobre 2026**, applicativo Sites 27. Il [design iniziale](archive/APPUNTI-EDITOR-DESIGN-2026-09-30.md) e il [piano](archive/APPUNTI-EDITOR-PIANO.md) sono storici. I criteri ancora da provare non vengono presentati come risultati del rilascio.
+Aggiornamento: **1 ottobre 2026**, applicativo Sites 27. Il design iniziale e il piano sono storici. I criteri ancora da provare non vengono presentati come risultati del rilascio.
 
 ## Componenti effettivi
 

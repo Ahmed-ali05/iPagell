@@ -5,9 +5,9 @@
 ## Dove iniziare
 
 1. Leggere [AGENTS.md](../../AGENTS.md), [snapshot](../../docs/REPO-SNAPSHOT.md), [architettura](../../docs/ARCHITECTURE-CURRENT.md) e [matrice](../../docs/VERIFICATION-MATRIX.md).
-2. Aprire l’[analisi iniziale](../../docs/LEZIONI-LIVE-AI.md): obiettivo, confini dei dati e rapporto con iPagell.
-3. Seguire [LN-01 nel piano](../../docs/lezioni-live-ai/PLAN.md), qualificare i candidati del [registro fonti](../../docs/lezioni-live-ai/SOURCES.md) e congelare il [protocollo](../../docs/lezioni-live-ai/EVALUATION.md).
-4. Compilare un rapporto dal [modello](../../docs/lezioni-live-ai/REPORT-TEMPLATE.md); riportare anche esiti negativi e verifiche mancanti.
+2. Aprire l’analisi iniziale: obiettivo, confini dei dati e rapporto con iPagell.
+3. Seguire LN-01 nel piano, qualificare i candidati del registro fonti e congelare il protocollo.
+4. Compilare un rapporto dal modello; riportare anche esiti negativi e verifiche mancanti.
 
 ## Confini per l’implementazione successiva
 

@@ -58,7 +58,7 @@
 - **16 novembre.** La produzione lascia OpenAI Sites: https://ipagell.website e `www` sono Custom Domains del Worker `ipagell` con D1 `ipagell-live` (UE). Staging separato `ipagell-staging`, backup D1 e bozze legali riallineate all'hosting Cloudflare. I dati di Sites non sono trasferibili: ogni utente usa il backup JSON. [Deploy e verifiche](docs/DEPLOYMENT.md).
 - **17–19 novembre.** Dipendenze aggiornate in tre fasi: toolchain nello stesso major, Zod 4.6.7, decisione su picomatch; Next 16.4.6 e React 19.3.1 per le RCE critiche dei Server Components. Audit a zero. [Piano e verifiche](docs/DEPENDENCY-UPGRADE-PLAN-2026-11-17.md).
 - **18 novembre.** Ridisegno dell'interfaccia in stile Liquid Glass con accento blu e nuova home pubblica con testi più brevi. [Analisi](docs/UI-REDESIGN-2026-11-18.md).
-- **19 novembre.** Migrazioni 0007+0008 applicate a `ipagell-live` (stato `7/legacy`), accesso con Google, conferma età e pagina `/legale` con informativa aggiornata. Le linee dipendenze e Google sono state unite e pubblicate come Worker `0c792282` (PR 16). [Piano W8-B](docs/improvement-2026-10-01/W8B-PIANO-CLOUDFLARE.md).
+- **19 novembre.** Migrazioni 0007+0008 applicate a `ipagell-live` (stato `7/legacy`), accesso con Google, conferma età e pagina `/legale` con informativa aggiornata. Le linee dipendenze e Google sono state unite e pubblicate come Worker `0c792282` (PR 16). Piano W8-B.
 
 ## Non rilasciato — 19 novembre 2026, presentazione GitHub in inglese
 
@@ -74,16 +74,16 @@
 
 ## W8-A security — candidato privato, 17 ottobre 2026
 
-Correzioni security compatibili con lo schema Sites 39 senza bootstrap; espansione 0007 rinviata fuori dalle migrazioni attive. Nessuna modifica alla produzione. Prova HTTPS e rollback del Worker nel solo ambiente privato sintetico; [rapporto](docs/improvement-2026-10-01/W8A-RELEASE-PREPARATION.md). Restore DB gestito e provider restano fuori dal risultato.
+Correzioni security compatibili con lo schema Sites 39 senza bootstrap; espansione 0007 rinviata fuori dalle migrazioni attive. Nessuna modifica alla produzione. Prova HTTPS e rollback del Worker nel solo ambiente privato sintetico; rapporto. Restore DB gestito e provider restano fuori dal risultato.
 
 ## 17 ottobre 2026 — W8-A, operazioni e prova di recupero locale
 
-0007 solo schema; bootstrap esplicito e backfill opzionale limitato fuori dalle migrazioni. Verificati export/restore sintetici locali prima/dopo espansione, preservando dati, FK, sequenze e fencing. [Runbook e limiti gestiti](operations/w8a/RUNBOOK.md). Nessun deploy o dato remoto modificato.
+0007 solo schema; bootstrap esplicito e backfill opzionale limitato fuori dalle migrazioni. Verificati export/restore sintetici locali prima/dopo espansione, preservando dati, FK, sequenze e fencing. Runbook e limiti gestiti. Nessun deploy o dato remoto modificato.
 
 
 ## 17 ottobre 2026 — W8-A, preparazione locale account
 
-Espansione auth 0007, adattatore legacy/credenziali e guardie DB per sospendere le scritture durante un futuro cutover. Cancellazione account con versione/sessione ricontrollate su tutti gli effetti; flush appunti prima della richiesta e pulizia locale limitata all’ID catturato. Eccezioni server senza testo sensibile nei log. [Evidenze e gate](docs/improvement-2026-10-01/AUTH-COMPATIBILITY-W8A.md). Verificato soltanto in ambiente locale sintetico; nessuna migrazione remota, provider o pubblicazione.
+Espansione auth 0007, adattatore legacy/credenziali e guardie DB per sospendere le scritture durante un futuro cutover. Cancellazione account con versione/sessione ricontrollate su tutti gli effetti; flush appunti prima della richiesta e pulizia locale limitata all’ID catturato. Eccezioni server senza testo sensibile nei log. Evidenze e gate. Verificato soltanto in ambiente locale sintetico; nessuna migrazione remota, provider o pubblicazione.
 
 
 ## 15 ottobre 2026 — Campi data su iOS
@@ -101,7 +101,7 @@ Espansione auth 0007, adattatore legacy/credenziali e guardie DB per sospendere 
 ## Non rilasciato — 10 ottobre 2026, preparazione Appunti da lezione
 
 - Predisposta una nuova sperimentazione documentale per ascolto locale, trascrizione italiana e appunto per materia, con notebook Chrome come primo dispositivo confermato.
-- Aggiunti [analisi](docs/LEZIONI-LIVE-AI.md), piano LN-00–LN-05, fonti primarie, protocollo di efficacia e modello rapporto; area separata `experiments/lecture-notes` con esclusioni Git per audio, pesi e tracce locali.
+- Aggiunti analisi, piano LN-00–LN-05, fonti primarie, protocollo di efficacia e modello rapporto; area separata `experiments/lecture-notes` con esclusioni Git per audio, pesi e tracce locali.
 - Definiti confini di conservazione, prova del filtro delle digressioni e verifiche prima del pilota scolastico. Nessun codice, dipendenza, modello scaricato, benchmark o deploy; verifiche documentali nella [matrice](docs/VERIFICATION-MATRIX.md).
 
 ## Agenda — 10 ottobre 2026 (Sites 37)
@@ -136,7 +136,7 @@ Espansione auth 0007, adattatore legacy/credenziali e guardie DB per sospendere 
 
 [Documentazione](docs/README.md) · [Pubblicazione](docs/DEPLOYMENT.md) · [Verifiche](docs/VERIFICATION-MATRIX.md)
 
-Versione npm, formato del diario, backup, revisione dati e numero Sites sono contatori distinti. Le voci di rilascio riportano solo pubblicazioni documentate; il [registro precedente](docs/archive/CHANGELOG-HISTORY.md) conserva i passaggi storici.
+Versione npm, formato del diario, backup, revisione dati e numero Sites sono contatori distinti. Le voci di rilascio riportano solo pubblicazioni documentate; il registro precedente conserva i passaggi storici.
 
 ## Non rilasciato — 7 ottobre 2026, laboratorio Spazio Studio L1
 
@@ -147,14 +147,14 @@ Versione npm, formato del diario, backup, revisione dati e numero Sites sono con
 ## Non rilasciato — 7 ottobre 2026, preparazione Spazio Studio L0
 
 - Verificati nel codice workspace, Appunti/outbox, materia/import, account/logout, backup e precache; definito un percorso studio locale distinto da diario e note sincronizzate.
-- Aggiunto il [rapporto operativo L0](docs/SPAZIO-STUDIO-AI-L0.md): candidato EmbeddingGemma 2 solo testo da 165 MB, generatori da confrontare, fonti primarie, protocollo quantitativo iniziale e copertura delle considerazioni su fonti, cancellazione, privacy e recupero.
+- Aggiunto il rapporto operativo L0: candidato EmbeddingGemma 2 solo testo da 165 MB, generatori da confrontare, fonti primarie, protocollo quantitativo iniziale e copertura delle considerazioni su fonti, cancellazione, privacy e recupero.
 - Registrate le discrepanze runtime/file/prefissi e i residui prima del benchmark; aggiornati fattibilità e prompt. Nessun runtime, dipendenza, migrazione, modello scaricato o deploy; L1–L4 non avviati.
 
 ## 2026-10-01 — Sites 29 — Materie continue, anno e storico
 
 - Voti/Statistiche condividono Periodo, Anno scolastico e Tutto lo storico, con anno iniziale e materia conservata al ritorno. Conteggi, provenienza, dettaglio periodi, trend cumulativo con anno e accesso allo storico anche dal periodo vuoto.
 - Media dei singoli voti ponderati fra periodi, inclusi archiviati, senza fusioni di etichette o materie omonime. Scritture separate: nuovo voto con materia selezionata e periodo reale esplicito, Home/Agenda/Assenze invariati. Nessuna migrazione.
-- Simulatore riferito al filtro Periodo/Anno, storico senza previsione; corretto il prodotto positivo dei pesi futuri 0,01. Quattro lingue, CSS per nomi lunghi e otto test semantici. Stato effettivo nel [rapporto](docs/improvement-2026-10-01/VERIFICATION.md).
+- Simulatore riferito al filtro Periodo/Anno, storico senza previsione; corretto il prodotto positivo dei pesi futuri 0,01. Quattro lingue, CSS per nomi lunghi e otto test semantici. Stato effettivo nel rapporto.
 - Pubblicato in Sites 29: sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`, deployment `appgdep_6abe8ea156008191bdddc2141ffb5162` succeeded; 115 test, 146 controlli API locali e prove browser, domini/TLS preservati.
 
 
@@ -176,7 +176,7 @@ Versione npm, formato del diario, backup, revisione dati e numero Sites sono con
 - Registrazione con progressione, aiuto username, mostra/nascondi password e setup progressivo; recupero conservato in caso di errore durante la continuazione. Home spiega la prima azione e riconosce appunti già presenti.
 - Contrasti e focus migliorati nell’ingresso e nei token di tema; audit specialistici, piano e nove prompt di lavoro riutilizzabili. Google/Apple/email restano pianificati.
 - Conferma identità prima di lasciare il form, senza fallback a un altro account offline; tre test di regressione. Token testo/fondo separati nel tema scuro per mantenere contrasto dei pulsanti. Verifica link documentali estesa anche alle sottocartelle dei prompt.
-- Nessuna nuova API o migrazione database. Verifiche e stato della pubblicazione nel [rapporto del ciclo](docs/improvement-2026-10-01/VERIFICATION.md).
+- Nessuna nuova API o migrazione database. Verifiche e stato della pubblicazione nel rapporto del ciclo.
 
 ## 2026-10-01 — Sites 28, documentazione, repository e dipendenze
 
@@ -232,4 +232,4 @@ Questa sezione descrive codice esistente senza assegnare numeri o date di pubbli
 - Snapshot D1 per account, copia locale e conflitti; dati demo personali rimossi.
 - Tipi voto con ID stabili, notazione 4-5, simulatore con pesi e service worker con API escluse dalla cache.
 
-Evidenze riferite a quel rilascio: [REVIEW](docs/archive/REVIEW.md). Non attestano automaticamente la versione corrente.
+Evidenze riferite a quel rilascio: REVIEW. Non attestano automaticamente la versione corrente.

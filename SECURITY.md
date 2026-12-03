@@ -37,7 +37,7 @@ CSRF: mutations require the exact origin and a JSON body, plus a Fetch Metadata 
 
 Migration 0007 adds the auth schema state and separate credentials. 0007 is schema-only: an explicit, separate initialisation is required before traffic is reopened, otherwise auth stays blocked. In legacy mode authentication uses `accounts` only, even without a backfill; an optional explicit copy can become stale. The adapter also supports the future schema without the two secret columns; no remote contraction has been delivered or run. Database guards reject auth writes while the mode is paused or unknown, including requests already in flight. The pause also blocks DELETE on invites and diaries, to stop the effects of old writers. Epoch structures remain inactive; `auth_transactions` (sign-in and reauth) and `auth_grants` (reauth) are used by Google sign-in.
 
-Password change and account deletion re-check the same session, expiry and `auth_version` inside the mutation after the KDF. Invites, diary and account share the same deletion predicate; a failed FK constraint rolls back the batch. The client flushes before the request, invalidates its own generation right after success and clears only the captured ID. A local clean-up error is reported without reopening the deleted account. Logs of unexpected exceptions contain only the error name, with no SQL or provider text and no parameters. [Evidence and limits](docs/improvement-2026-10-01/AUTH-COMPATIBILITY-W8A.md).
+Password change and account deletion re-check the same session, expiry and `auth_version` inside the mutation after the KDF. Invites, diary and account share the same deletion predicate; a failed FK constraint rolls back the batch. The client flushes before the request, invalidates its own generation right after success and clears only the captured ID. A local clean-up error is reported without reopening the deleted account. Logs of unexpected exceptions contain only the error name, with no SQL or provider text and no parameters. Evidence and limits.
 
 ## Where data is stored
 
@@ -60,7 +60,7 @@ Personal notes have owner-only endpoints. Class notes require current membership
 Classes, events, the linked personal agenda, subjects and shared notes are implemented in the code: they check authorisation on the server and keep shared data separate from the diary. The runtime value of the Classes flag cannot be derived from the repository alone. Release evidence and limits are in the [verification matrix](docs/VERIFICATION-MATRIX.md). The AI study space is still future work. The specifications set security requirements before any extension:
 
 - [Self-managed classes](docs/CLASSI.md): server-side authorisation, invites stored as digests, diary isolation and tests against IDOR and privilege escalation;
-- [AI study space](docs/SPAZIO-STUDIO-AI.md): untrusted files, prompt injection, storage and vector isolation, deletion of derived data, quotas and processing by the provider.
+- AI study space: untrusted files, prompt injection, storage and vector isolation, deletion of derived data, quotas and processing by the provider.
 
 Do not connect an AI model or accept real files in production until the privacy notice, provider, region, retention, scanning, deletion and operational responsibility have been approved and verified.
 
