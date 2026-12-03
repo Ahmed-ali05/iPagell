@@ -1,5 +1,12 @@
 # Registro modifiche
 
+## Non rilasciato — 3 dicembre 2026, Home, Voti e Agenda (fase 3)
+
+- Home: da 1100 px due colonne, scadenze a sinistra e voti, appunti e collegamenti a destra; sotto, una colonna nello stesso ordine. Scheda principale più bassa su telefono, righe con le stesse misure e titoli scaduti mai tagliati.
+- Voti: tutte le materie con la media sono sempre visibili e sostituiscono il selettore e il pannello richiudibile. Da 1100 px stanno accanto ai voti; sotto, stanno sopra e la scelta porta ai voti se sono fuori vista. «Appunti» è nell'intestazione della materia.
+- Agenda: il calendario ha la propria altezza e resta visibile scorrendo, l'elenco è più largo e le righe più basse. Fra 601 e 820 px l'elenco accanto al calendario era nascosto: ora compare sotto. Corretti l'uscita dallo schermo a 320 px e il testo tagliato nei filtri di Voti.
+- Nessun cambio a dati, calcoli, permessi o API; un testo non più usato rimosso dai quattro cataloghi. Non pubblicato.
+
 ## Non rilasciato — 3 dicembre 2026, modifica delle voci (fase 2)
 
 - Voti, attività personali e assenze si possono modificare: toccando la riga (in Agenda il titolo) o dai tre punti. Si apre la stessa finestra dell'inserimento, già compilata.

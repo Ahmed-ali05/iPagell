@@ -25,7 +25,7 @@ Voti e Statistiche condividono `GradeScope` nel workspace: Periodo / Anno / Stor
 
 ### Gerarchia UI del 10 ottobre (Sites 33)
 
-`components/action-menu.tsx` riusa DropdownMenu Radix: operazioni secondarie del singolo elemento nei menu contestuali, navigazione e comandi frequenti visibili. Non esiste un pulsante generale Azioni. La chiusura del menu restituisce il focus al trigger prima di aprire una finestra. Agenda ha una barra unica per vista/origine/azioni/inserimento; Classi mantiene creazione e ingresso visibili, con inviti nella sezione di gestione. Voti usa un selettore materia, confronto medie espandibile e simulatore chiuso inizialmente; il filtro di ambito resta visibile. Assenze espande il riferimento solo su richiesta. Lingua e tema sono in Impostazioni; il normale salvataggio ha un indicatore compatto, mentre problemi e conflitti mantengono i percorsi di recupero esistenti. Nessuna modifica a payload, formule o permessi. [Analisi e decisioni](UX-SIMPLIFICATION-2026-10-10.md).
+`components/action-menu.tsx` riusa DropdownMenu Radix: operazioni secondarie del singolo elemento nei menu contestuali, navigazione e comandi frequenti visibili. Non esiste un pulsante generale Azioni. La chiusura del menu restituisce il focus al trigger prima di aprire una finestra. Agenda ha una barra unica per vista/origine/azioni/inserimento; Classi mantiene creazione e ingresso visibili, con inviti nella sezione di gestione. Voti mostra sempre le materie con la media e tiene il simulatore chiuso inizialmente; il filtro di ambito resta visibile. Assenze espande il riferimento solo su richiesta. Lingua e tema sono in Impostazioni; il normale salvataggio ha un indicatore compatto, mentre problemi e conflitti mantengono i percorsi di recupero esistenti. Nessuna modifica a payload, formule o permessi. [Analisi e decisioni](UX-SIMPLIFICATION-2026-10-10.md).
 
 `components/related-notes.tsx` condivide i riquadri della stessa materia e il ritorno del focus al titolo nei due lettori. Selezione e transizione sono stato UI; nessun endpoint, payload o dato persistente aggiunto.
 
@@ -36,6 +36,10 @@ Feedback di pressione limitato ai comandi pertinenti, transizioni coordinate di 
 ### Rifiniture dopo il login — 3 dicembre 2026
 
 `[data-slot="native-select"]` definisce bordo, sfondo e altezza in `app/globals-new.css`: le utility colore Tailwind non hanno una mappatura `@theme`. In `EntryDialog` il blocco `.entry-footer` tiene insieme azioni ed errori di salvataggio, fisso in basso solo se la finestra è alta più di 520 px. `StatsView` usa barre orizzontali con altezza legata al numero di materie e spegne le animazioni se le riduce l'account o il sistema. Solo interfaccia, non pubblicato.
+
+### Home, Voti e Agenda — 3 dicembre 2026
+
+Home divide `.dashboard-grid` in `.dashboard-main` (scadenze) e `.dashboard-side` (voti, appunti, collegamenti): due colonne da 1100 px, una sotto, sempre in ordine DOM; il diario vuoto resta a una colonna. In Voti `.grades-board` contiene `.grade-overview` (gruppo di pulsanti con `aria-pressed`) e il registro; `showSubject` scorre al registro solo se è fuori vista e senza animazione con Riduci movimento. In Agenda il riepilogo accanto al calendario è visibile a ogni larghezza; da 981 px il calendario è sticky. Su puntatore fine i collegamenti delle righe sono alti 32 px, al tocco 44 px.
 
 ### Modifica delle voci — 3 dicembre 2026
 

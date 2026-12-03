@@ -1216,6 +1216,7 @@ function Dashboard({
 
   return (
     <div className={`dashboard-grid ${emptyDiary ? "empty-dashboard" : ""}`}>
+      <div className="dashboard-main">
       <section className="hero-card" style={subject ? { borderLeftColor: subject.color } : undefined}>
         <div className="hero-top">
           <span className="hero-label">{nextTest ? nextTest.kind === "test" ? t("home.nextTest") : t("home.nextTask") : t("home.agenda")}</span>
@@ -1227,8 +1228,10 @@ function Dashboard({
             <h2>{nextTest.title}</h2>
             {nextTest.shared && <span className="agenda-origin">{nextTest.shared.detachedAt ? t("home.personalOrigin", { className: nextTest.shared.event.className }) : t("home.classOrigin", { className: nextTest.shared.event.className })}</span>}
             <p>{titleCase(formatDate(locale, nextTest.dueAt, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))}</p>
-            <button onClick={() => onNavigate("agenda", nextTest.id)}><BookOpen size={18} /> {t("home.openActivity")}</button>
-            {subject&&<button className="secondary-action" onClick={()=>onSubjectNotes(subject.id)}>{t("notes.forSubject",{name:subject.name})}</button>}
+            <div className="hero-actions">
+              <button onClick={() => onNavigate("agenda", nextTest.id)}><BookOpen size={18} /> {t("home.openActivity")}</button>
+              {subject&&<button className="secondary-action" onClick={()=>onSubjectNotes(subject.id)}>{t("notes.forSubject",{name:subject.name})}</button>}
+            </div>
           </>
         ) : overdue.length ? (
           <div className="empty-hero">
@@ -1238,8 +1241,10 @@ function Dashboard({
           <div className="empty-hero">
             <h2>{emptyDiary ? t("home.start") : t("home.noUpcoming")}</h2>
             {emptyDiary && <p>{data.subjects.length ? t("home.firstValue") : t("home.firstSubjects")}</p>}
-            <button onClick={() => data.subjects.length ? onAdd("agenda") : onManageSubjects()}><Plus size={18} /> {data.subjects.length ? t("home.addActivity") : t("home.addSubjects")}</button>
-            {emptyDiary && data.subjects.length > 0 && <button className="secondary-action" onClick={() => onAdd("grade")}>{t("home.firstGrade")}</button>}
+            <div className="hero-actions">
+              <button onClick={() => data.subjects.length ? onAdd("agenda") : onManageSubjects()}><Plus size={18} /> {data.subjects.length ? t("home.addActivity") : t("home.addSubjects")}</button>
+              {emptyDiary && data.subjects.length > 0 && <button className="secondary-action" onClick={() => onAdd("grade")}>{t("home.firstGrade")}</button>}
+            </div>
           </div>
         )}
       </section>
@@ -1260,7 +1265,9 @@ function Dashboard({
           return <button className="activity-row" key={item.id} onClick={() => onNavigate("agenda", item.id)}><span className="subject-dot" style={{ background: itemSubject?.color ?? "var(--accent)" }} /><div><b>{item.title}</b><small>{itemSubject?.name ?? item.shared?.event.subject} · {formatDate(locale, item.dueAt)}</small></div><ChevronRight size={18} /></button>;
         })}
       </section>}
+      </div>
 
+      <div className="dashboard-side">
       {grades.length > 0 ? <button className="grade-summary" onClick={() => onNavigate("grades")}><span>{t("home.gradeSituation")}</span><strong>{t("home.average", { value: gradeText(locale, average) })}</strong><small>{selectPlural(locale, grades.length, t("home.gradeCountOne"), t("home.gradeCount", { count: grades.length }))} · {selectPlural(locale, gradedSubjects, t("home.subjectCountOne"), t("home.subjectCount", { count: gradedSubjects }))}</small><ChevronRight size={18} /></button> : !emptyDiary && <section className="grade-prompt"><div><b>{t("home.noGrades")}</b></div><button onClick={() => data.subjects.length ? onAdd("grade") : onManageSubjects()}>{data.subjects.length ? t("grades.add") : t("home.addSubject")}</button></section>}
       <section className="panel notes-home-card"><div className="panel-title"><div><h3>{t("notes.my")}</h3></div><BookOpen size={22}/></div>{recent.length>0&&<div className="notes-recent-list">{recent.map(record=>{const note=(record.draft??record.remote)!;return <button className="notes-recent-row" key={record.id} onClick={()=>onResumeNote(record.id)}><div><b>{note.title||t("notes.untitled")}</b><small>{data.subjects.find(s=>s.id===note.subjectId)?.name||note.subjectName||t("notes.chooseSubject")}</small></div><ChevronRight size={18}/></button>;})}</div>}<div className="notes-actions"><button className="soft-button" onClick={onOpenNotes}>{t("notes.viewAll")}</button><button className="primary-button" onClick={onNewNote}><Plus size={17}/>{t("notes.new")}</button></div></section>
       {/* Absences left the mobile bar; this quiet row keeps them reachable from Home on every screen size. */}
@@ -1269,6 +1276,7 @@ function Dashboard({
         <button className="dashboard-quiet-link" onClick={() => onNavigate("stats")}><BarChart3 size={18} aria-hidden="true" /><span>{t("nav.stats")}</span><ChevronRight size={18} aria-hidden="true" /></button>
         <button className="dashboard-quiet-link" onClick={onManageSubjects}><Settings2 size={18} aria-hidden="true" /><span>{t("common.settings")}</span><ChevronRight size={18} aria-hidden="true" /></button>
       </nav>
+      </div>
     </div>
   );
 }
@@ -1552,6 +1560,15 @@ function GradesView({
     .filter((grade) => grade.subjectId === subject?.id)
     .sort((a, b) => b.date.localeCompare(a.date));
   const average = subject ? subjectAverage(subject, grades) : null;
+  const register = useRef<HTMLElement>(null);
+  const showSubject = (id: string) => {
+    onSelectSubject(id);
+    // Where the grades sit under the subjects (phones), bring them into view; side by side nothing moves.
+    const top = register.current?.getBoundingClientRect().top ?? 0;
+    if (top < window.innerHeight * .6) return;
+    const reduced = document.documentElement.dataset.reduceMotion === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => register.current?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" }));
+  };
   const [target, setTarget] = useState(goal);
   const [nextType, setNextType] = useState("");
   // Keep the typed text so the field can be cleared or hold "0." while typing.
@@ -1595,19 +1612,8 @@ function GradesView({
           <button className="primary-button" onClick={onAdd}><Plus size={18} /> {subjects.length ? t("grades.add") : t("home.addSubject")}</button>
         </div>
       </div>
-      {!!subjects.length && <div className="subject-navigation">
-        <div>
-          <label htmlFor="grade-subject">{t("grades.chooseSubject")}</label>
-          <div className="subject-picker">
-            <NativeSelect id="grade-subject" value={subject?.id??""} onChange={event=>onSelectSubject(event.target.value)}>
-              {subjects.map(item=><NativeSelectOption key={item.id} value={item.id}>{item.name} · {gradeText(locale,subjectAverage(item,grades))}</NativeSelectOption>)}
-            </NativeSelect>
-            <button className="text-link" aria-label={t("notes.forSubject",{name:subject?.name??t("common.subject")})} onClick={()=>subject&&onOpenNotes(subject.id)}><BookOpen size={17}/>{t("notes.shortLabel")}</button>
-          </div>
-        </div>
-        <details className="subject-averages">
-          <summary>{t("grades.allAverages")}</summary>
-      <div className="grade-overview">
+      <div className="grades-board">
+      {!!subjects.length && <div className="grade-overview" role="group" aria-label={t("grades.allAverages")}>
         {subjects.map((item) => {
           const value = subjectAverage(item, grades);
           return (
@@ -1615,7 +1621,7 @@ function GradesView({
               className={item.id === subject?.id ? "selected" : ""}
               key={item.id}
               aria-pressed={item.id === subject?.id}
-              onClick={() => onSelectSubject(item.id)}
+              onClick={() => showSubject(item.id)}
             >
               <span style={{ background: item.color }}>
                 <BookOpen size={18} />
@@ -1633,17 +1639,16 @@ function GradesView({
             </button>
           );
         })}
-      </div>
-        </details>
       </div>}
       {subject ? (
         <div className={`grades-layout${simulatorOpen?" with-simulator":""}`}>
-          <section className="panel grades-register">
+          <section className="panel grades-register" ref={register}>
             <div className="panel-title">
               <div>
                 <h2>{subject.name}</h2>
                 <p className="scope-note">{t(selectPlural(locale, subjectGrades.length, "grades.countOne", "grades.countOther"), { count: intlNumber(locale, subjectGrades.length) })}</p>
               </div>
+              <button type="button" className="text-link register-notes" aria-label={t("notes.forSubject",{name:subject.name})} onClick={()=>onOpenNotes(subject.id)}><BookOpen size={17} aria-hidden="true"/>{t("notes.shortLabel")}</button>
               <div className="big-average" style={{ "--subject-color": subject.color } as React.CSSProperties}>
                 {gradeText(locale, average)}
               </div>
@@ -1764,6 +1769,7 @@ function GradesView({
           title={t("grades.noSubject")}
         />
       )}
+      </div>
     </section>
   );
 }

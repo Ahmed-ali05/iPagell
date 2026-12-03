@@ -5,6 +5,10 @@
 Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Sites 29, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`; esiti in fondo al documento. Le prove dell’audit iniziale sotto fanno riferimento a Sites 27. Il successivo rilascio homepage Sites 30 è registrato in [Pubblicazione](DEPLOYMENT.md), senza una nuova verifica remota nel riordino documentale del 2 ottobre. Il precedente audit `c780569…`, le contraddizioni allora presenti e i risultati dei rilasci precedenti sono in VERIFICATION-HISTORY. Non vanno letti come affermazioni sul codice attuale.
 
 
+## Home, Voti e Agenda (fase 3) — 3 dicembre 2026, solo locale
+
+Chrome headless sul server di sviluppo con account sintetici: Home, Agenda e Voti a 320, 390, 601, 726, 820, 900, 1100, 1280 e 1440 px in lingue alternate (non ogni lingua a ogni larghezza), tema scuro a 390 e 1280; nessuna uscita dallo schermo né testo tagliato. Diario vuoto, nessuna materia, tocco emulato, testo al 200% simulato (nessuna uscita dallo schermo, ma a 390 px la voce «Calendario» supera il proprio pulsante di 15 px); scelta materia da tastiera, passaggio ad Appunti, simulatore aperto e calendario fisso nello scorrimento. Non provati: Safari, telefoni fisici, lettori di schermo, testo ingrandito dal sistema, build compilata aperta nel browser (solo compilata).
+
 ## Modifica delle voci (fase 2) — 3 dicembre 2026, solo locale
 
 5 test unitari su `lib/entry-edit.ts`. Chrome con account sintetico a 390 px: modifica di un voto da tastiera, di un'attività completata (resta completata) e di un'assenza, con confronto dei dati nel server: cambia solo la voce scelta. Verificati menu, ritorno del focus, annullamento con Esc e inserimento vuoto dopo una modifica. Due schede a 1280 px: voce eliminata nell'altra, avviso mostrato e voce non ricreata. Non verificati: Safari, telefoni fisici, lettori di schermo, modifica offline, righe con attività di classe, 320 px, tema scuro e altre lingue a schermo.
