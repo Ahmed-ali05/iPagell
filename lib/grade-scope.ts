@@ -30,3 +30,36 @@ export function scopeGrades(grades: Grade[], semesters: Semester[], scope: Grade
   // Dates may be outside the period: membership is defined by semesterId.
   return grades.filter((grade) => ids.has(grade.semesterId));
 }
+
+// Advisory checks only: periods may overlap on purpose (e.g. a whole-year period),
+// so these never block saving and never move a grade between periods.
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+type PeriodDates = Pick<Semester, "startDate" | "endDate"> & { id?: string };
+const validRange = (period: PeriodDates) =>
+  DAY.test(period.startDate) && DAY.test(period.endDate) && period.startDate <= period.endDate;
+
+export function periodContains(period: PeriodDates, day: string): boolean {
+  return DAY.test(day) && period.startDate <= day && day <= period.endDate;
+}
+
+export function overlappingPeriods(draft: PeriodDates, semesters: Semester[]): Semester[] {
+  if (!validRange(draft)) return [];
+  return semesters.filter((period) => period.id !== draft.id && validRange(period)
+    && period.startDate <= draft.endDate && draft.startDate <= period.endDate);
+}
+
+export function periodLongerThanYear(draft: PeriodDates): boolean {
+  if (!validRange(draft)) return false;
+  const sameDayNextYear = `${Number(draft.startDate.slice(0, 4)) + 1}${draft.startDate.slice(4)}`;
+  return draft.endDate > sameDayNextYear;
+}
+
+export function gradePeriodMismatch(date: string, semesterId: string, semesters: Semester[]):
+  { period: Semester; suggestion?: Semester } | null {
+  const period = semesters.find((item) => item.id === semesterId);
+  if (!period || !DAY.test(date) || !validRange(period) || periodContains(period, date)) return null;
+  const others = semesters.filter((item) => item.id !== semesterId && validRange(item) && periodContains(item, date));
+  const active = others.filter((item) => !item.archived);
+  const candidates = active.length ? active : others;
+  return candidates.length === 1 ? { period, suggestion: candidates[0] } : { period };
+}

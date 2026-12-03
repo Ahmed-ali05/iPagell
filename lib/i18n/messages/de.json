@@ -168,6 +168,11 @@
   "entry.weight": "Gewicht der Note",
   "entry.saveDevice": "Note auf diesem Gerät gespeichert",
   "entry.saveFailed": "Speichern fehlgeschlagen",
+  "entry.editGrade": "Note bearbeiten",
+  "entry.editActivity": "Aktivität bearbeiten",
+  "entry.editAbsence": "Abwesenheit bearbeiten",
+  "entry.changesSaved": "Änderungen auf diesem Gerät gespeichert",
+  "entry.missing": "Dieser Eintrag existiert nicht mehr. Vielleicht wurde er auf einem anderen Gerät gelöscht.",
   "entry.refreshFailed": "Aktualisierung fehlgeschlagen. Versuche es erneut.",
   "settings.subjects": "Fächer",
   "settings.periods": "Semester",
@@ -937,5 +942,10 @@
   "public.factWebValue": "Web",
   "public.factWebText": "Im Browser auf Computer oder Handy.",
   "public.ctaTitle": "Ein Schulplaner nur für dich.",
-  "public.ctaText": "Erstelle ein Konto und beginne mit deinen Fächern."
+  "public.ctaText": "Erstelle ein Konto und beginne mit deinen Fächern.",
+  "entry.gradeOutsidePeriod": "Das Datum liegt außerhalb von {period} ({start} – {end}). Du kannst trotzdem speichern: Die Note bleibt in diesem Zeitraum.",
+  "entry.useMatchingPeriod": "In {period} erfassen",
+  "entry.periodTooLong": "Der Zeitraum dauert länger als ein Jahr: Prüfe das Jahr der Daten.",
+  "entry.periodOverlap": "Die Daten überschneiden sich mit {periods}. Du kannst trotzdem speichern: Noten bleiben in dem Zeitraum, in dem du sie erfasst.",
+  "settings.periodOverlaps": "Überschneidet sich mit {periods}."
 }

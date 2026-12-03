@@ -21,7 +21,7 @@ Dentro `/app`, `DiaryWorkspace` è identificato dall'account e gestisce viste Ho
 
 Agenda viene montata al primo accesso e conservata quando nascosta: calendario/elenco, filtro, mese e giorno restano nel workspace. `components/agenda-list.tsx` rende le aperte per Scadute/Oggi/Prossime, con storico completate/annullate montato su apertura. `lib/agenda-list.ts` ordina gli istanti e classifica il giorno locale senza mutare dati; la vista ricontrolla il giorno al ritorno e ogni minuto. Annullate escluse dal riepilogo aperto; il calendario limitato a sei rende un ingresso all’elenco completo. Il workspace conserva filtro periodo, conferme e callback di scrittura. La vista Classi conserva selezione e cache in memoria per classe. Cambi di contesto che lasciano un editor attendono `flushOpenNotes()`; un errore blocca il cambio anziché fingere un salvataggio. Questi stati non sono una preferenza persistente fra sessioni.
 
-Voti e Statistiche condividono `GradeScope` nel workspace: Periodo / Anno / Storico, default anno del periodo corrente. `lib/grade-scope.ts` filtra per appartenenza `semesterId` ed etichetta `schoolYear` esatta, include archiviati e risolve ID rimossi/importati senza mutare dati. Scope e materia selezionata sono UI, esclusi da schema/backup; il ritorno ai voti conserva anche la posizione. Il filtro non modifica `currentSemesterId`, Home, Agenda, Assenze o tool browser. `EntryDialog` seleziona un periodo reale solo per il nuovo voto. Media/trend usano i singoli voti inclusi e i pesi correnti; nessuna media delle medie dei periodi.
+Voti e Statistiche condividono `GradeScope` nel workspace: Periodo / Anno / Storico, default anno del periodo corrente. `lib/grade-scope.ts` filtra per appartenenza `semesterId` ed etichetta `schoolYear` esatta, include archiviati e risolve ID rimossi/importati senza mutare dati. Scope e materia selezionata sono UI, esclusi da schema/backup; il ritorno ai voti conserva anche la posizione. Il filtro non modifica `currentSemesterId`, Home, Agenda, Assenze o tool browser. `EntryDialog` seleziona un periodo reale solo per il nuovo voto. Media/trend usano i singoli voti inclusi e i pesi correnti; nessuna media delle medie dei periodi. Le date dei periodi non decidono l’appartenenza: `overlappingPeriods`, `periodLongerThanYear` e `gradePeriodMismatch` producono solo avvisi non bloccanti (periodi sovrapposti o più lunghi di un anno nel form e nell’elenco Impostazioni, data del voto fuori dal periodo con proposta dell’unico periodo attivo che la contiene). Import e validazione accettano ancora i periodi sovrapposti.
 
 ### Gerarchia UI del 10 ottobre (Sites 33)
 
@@ -32,6 +32,14 @@ Voti e Statistiche condividono `GradeScope` nel workspace: Periodo / Anno / Stor
 ### Rifinitura delle interazioni — 15 ottobre 2026
 
 Feedback di pressione limitato ai comandi pertinenti, transizioni coordinate di finestre/menu, chiusura 44×44 px e ritorno del focus a un riferimento esplicito quando il trigger originale viene smontato. Titoli mobili su più righe, selezione mobile con `aria-current`, schede Impostazioni adattive al testo ingrandito. Superfici opache e preferenze di movimento ridotto conservate. [Analisi, file e verifiche](APPLE-DESIGN-2026-10-15.md).
+
+### Rifiniture dopo il login — 3 dicembre 2026
+
+`[data-slot="native-select"]` definisce bordo, sfondo e altezza in `app/globals-new.css`: le utility colore Tailwind non hanno una mappatura `@theme`. In `EntryDialog` il blocco `.entry-footer` tiene insieme azioni ed errori di salvataggio, fisso in basso solo se la finestra è alta più di 520 px. `StatsView` usa barre orizzontali con altezza legata al numero di materie e spegne le animazioni se le riduce l'account o il sistema. Solo interfaccia, non pubblicato.
+
+### Modifica delle voci — 3 dicembre 2026
+
+`EntryDialog` riceve `editingEntryId` e legge la voce una sola volta all'apertura. `lib/entry-edit.ts` applica i campi alla voce corrente dentro la recipe di `session.commit()`: ordine e campi non mostrati restano, una voce mancante genera `MissingEntryError` senza scritture. Una scadenza non toccata conserva l'istante originale. `AgendaList` offre la modifica solo alle voci senza `shared`. Non pubblicato.
 
 ### Campi data su iOS — 15 ottobre 2026
 

@@ -168,6 +168,11 @@
   "entry.weight": "Peso del voto",
   "entry.saveDevice": "Voto salvato sul dispositivo",
   "entry.saveFailed": "Salvataggio non riuscito",
+  "entry.editGrade": "Modifica voto",
+  "entry.editActivity": "Modifica attività",
+  "entry.editAbsence": "Modifica assenza",
+  "entry.changesSaved": "Modifiche salvate sul dispositivo",
+  "entry.missing": "Questa voce non esiste più: forse è stata eliminata su un altro dispositivo.",
   "entry.refreshFailed": "Aggiornamento non riuscito. Riprova.",
   "settings.subjects": "Materie",
   "settings.periods": "Semestri",
@@ -937,5 +942,10 @@
   "public.factWebValue": "Web",
   "public.factWebText": "Nel browser del computer o del telefono.",
   "public.ctaTitle": "Un diario solo tuo.",
-  "public.ctaText": "Crea un account e inizia dalle tue materie."
+  "public.ctaText": "Crea un account e inizia dalle tue materie.",
+  "entry.gradeOutsidePeriod": "La data è fuori dal periodo {period} ({start} – {end}). Puoi salvare comunque: il voto resterà in questo periodo.",
+  "entry.useMatchingPeriod": "Registra in {period}",
+  "entry.periodTooLong": "Il periodo dura più di un anno: controlla l’anno delle date.",
+  "entry.periodOverlap": "Le date si sovrappongono a {periods}. Puoi salvare comunque: i voti restano nel periodo in cui li registri.",
+  "settings.periodOverlaps": "Si sovrappone a {periods}."
 }

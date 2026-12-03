@@ -24,6 +24,7 @@ import {
   Upload,
   UserRoundCheck,
   UsersRound,
+  TriangleAlert,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
@@ -52,7 +53,7 @@ import { ActionMenu } from "@/components/action-menu";
 import { AbsencesView } from "@/components/absences-view";
 import { StatsView } from "@/components/stats-view";
 import { GradeScopeFilter } from "@/components/grade-scope-filter";
-import { initialGradeScope, resolveGradeScope, scopeGrades, scopePeriods, type GradeScope } from "@/lib/grade-scope";
+import { initialGradeScope, overlappingPeriods, periodLongerThanYear, resolveGradeScope, scopeGrades, scopePeriods, type GradeScope } from "@/lib/grade-scope";
 import { EmptyState } from "@/components/diary-empty-state";
 import { AccountGate } from "@/components/account-gate";
 import { LanguageSelect, useI18n } from "@/components/i18n-provider";
@@ -132,6 +133,8 @@ const navKeys = { home: "common.home", agenda: "nav.agenda", grades: "nav.grades
 const uid = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
 const formatDate = (locale: Locale, date: string, options?: Intl.DateTimeFormatOptions) =>
   intlDate(locale, date, options ?? { weekday: "short", day: "numeric", month: "short" });
+// Periods can span two calendar years: always show the year.
+const periodDateFormat: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
 const formatLongDate = (locale: Locale, date: Date) =>
   intlDate(locale, date, { weekday: "long", day: "numeric", month: "long" });
 const gradeText = (locale: Locale, value: number | null) =>
@@ -231,6 +234,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
   const [modal, setModal] = useState<ModalType>(null);
   const [editingSubject, setEditingSubject] = useState<Subject | null>(null);
   const [editingSemester, setEditingSemester] = useState<Semester | null>(null);
+  const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
   // Back from a Google confirmation started in Settings: reopen them at the account.
   // The workspace mounts only in the browser, after the session loaded.
   const [reauthOutcome, setReauthOutcome] = useState<ReauthOutcome | null>(() =>
@@ -495,6 +499,10 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
   const openSubjectEditor = (subject?: Subject) => {
     setEditingSubject(subject ?? null);
     setModal("subject");
+  };
+  const openEntryEditor = (type: "grade" | "agenda" | "absence", id: string) => {
+    setEditingEntryId(id);
+    setModal(type);
   };
   const openSemesterEditor = (semester?: Semester) => {
     setEditingSemester(semester ?? null);
@@ -788,6 +796,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
               goal={preferences.gradeGoal}
               onGoal={(gradeGoal) => savePreference({ gradeGoal })}
               onAdd={() => data.subjects.length ? setModal("grade") : openSubjectEditor()}
+              onEdit={(id) => openEntryEditor("grade", id)}
               onDelete={(id) =>
                 setRemoval({
                   title: t("grades.deletedTitle"),
@@ -815,6 +824,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
                 savePreference({ absenceThresholdHours })
               }
               onAdd={() => setModal("absence")}
+              onEdit={(id) => openEntryEditor("absence", id)}
               onDelete={(id) =>
                 setRemoval({
                   title: t("absence.deleteConfirm"),
@@ -854,6 +864,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
               focusItemId={agendaFocusId}
               subjects={data.subjects}
               onAdd={() => data.subjects.length ? setModal("agenda") : openSubjectEditor()}
+              onEdit={(id) => openEntryEditor("agenda", id)}
               onOpenNotes={(item)=>openNotes(item.subjectId,false,"",item.id)}
               onPersonal={setPersonalEvent}
               onToggle={(id) => {
@@ -936,12 +947,14 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
           setModal(null);
           setEditingSubject(null);
           setEditingSemester(null);
+          setEditingEntryId(null);
         }}
         data={data}
         semesterId={currentSemester.id}
         initialSubjectId={activeTab === "grades" || activeTab === "stats" ? selectedGradeSubjectId : undefined}
         editingSubject={editingSubject}
         editingSemester={editingSemester}
+        editingEntryId={editingEntryId}
         onRefresh={session.status === "device-conflict" ? async () => {
           await session.reload();
           const refreshed = session.getState();
@@ -953,6 +966,7 @@ function DiaryWorkspace({ session }: { session: ReturnType<typeof useDiary> }) {
           setModal(null);
           setEditingSubject(null);
           setEditingSemester(null);
+          setEditingEntryId(null);
           toast.success(message);
         }}
       />
@@ -1264,6 +1278,7 @@ function AgendaView({
   focusItemId,
   subjects,
   onAdd,
+  onEdit,
   onToggle,
   onDelete,
   onNotifications,
@@ -1276,6 +1291,7 @@ function AgendaView({
   focusItemId?: string | null;
   subjects: Subject[];
   onAdd: () => void;
+  onEdit: (id: string) => void;
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
   onNotifications: () => void;
@@ -1459,6 +1475,7 @@ function AgendaView({
                 }
                 subjects={subjects}
                 onToggle={onToggle}
+                onEdit={onEdit}
                 onDelete={onDelete}
                 onPersonal={onPersonal}
                 onOpenNotes={onOpenNotes}
@@ -1480,6 +1497,7 @@ function AgendaView({
             items={sorted}
             subjects={subjects}
             onToggle={onToggle}
+            onEdit={onEdit}
             onDelete={onDelete}
             onPersonal={onPersonal}
             onOpenNotes={onOpenNotes}
@@ -1506,6 +1524,7 @@ function GradesView({
   onSelectSubject,
   onGoal,
   onAdd,
+  onEdit,
   onDelete,
   onOpenStats,
   onOpenNotes,
@@ -1521,6 +1540,7 @@ function GradesView({
   onSelectSubject: (id: string) => void;
   onGoal: (value: number) => void;
   onAdd: () => void;
+  onEdit: (id: string) => void;
   onDelete: (id: string) => void;
   onOpenStats: () => void;
   onOpenNotes: (subjectId:string) => void;
@@ -1644,6 +1664,8 @@ function GradesView({
                     {gradeText(locale, grade.value)}
                   </div>
                   <div>
+                    <button type="button" className="row-edit" onClick={() => onEdit(grade.id)}>
+                    <span className="sr-only">{t("entry.editGrade")} {gradeText(locale, grade.value)}: </span>
                     <b>{grade.note || typeName || t("common.grade")}</b>
                     <small>
                       {[
@@ -1652,9 +1674,13 @@ function GradesView({
                         periods.length > 1 ? semesters.find((period) => period.id === grade.semesterId)?.name : "",
                       ].filter(Boolean).join(" · ")}
                     </small>
+                    </button>
                   </div>
                   {grade.note && typeName ? <span>{typeName}</span> : <span aria-hidden="true" />}
-                  <button className="icon-button subtle" onClick={()=>onDelete(grade.id)} aria-label={t("grades.deleteItem", { value: gradeText(locale, grade.value), date })}><Trash2 size={17}/></button>
+                  <ActionMenu label={t("common.moreFor", { name: `${gradeText(locale, grade.value)} · ${date}` })} items={[
+                    { label: t("entry.editGrade"), icon: Pencil, onSelect: () => onEdit(grade.id) },
+                    { label: t("grades.deleteItem", { value: gradeText(locale, grade.value), date }), icon: Trash2, danger: true, onSelect: () => onDelete(grade.id) },
+                  ]} />
                 </article>
                 );
               })
@@ -1863,9 +1889,26 @@ function SettingsDialog({
                       {semester.name} {semester.archived && <em>{t("settings.archived")}</em>}
                     </b>
                     <small>
-                      {semester.schoolYear} · {formatDate(locale, semester.startDate)} –{" "}
-                      {formatDate(locale, semester.endDate)}
+                      {semester.schoolYear} · {formatDate(locale, semester.startDate, periodDateFormat)} –{" "}
+                      {formatDate(locale, semester.endDate, periodDateFormat)}
                     </small>
+                    {(() => {
+                      const overlaps = overlappingPeriods(semester, data.semesters);
+                      const tooLong = periodLongerThanYear(semester);
+                      if (!overlaps.length && !tooLong) return null;
+                      return (
+                        <small className="period-warning">
+                          <TriangleAlert aria-hidden="true" />
+                          {[
+                            tooLong && t("entry.periodTooLong"),
+                            overlaps.length > 0 && t("settings.periodOverlaps", {
+                              periods: new Intl.ListFormat(locale, { type: "conjunction" })
+                                .format(overlaps.map((period) => `${period.name} · ${period.schoolYear}`)),
+                            }),
+                          ].filter(Boolean).join(" ")}
+                        </small>
+                      );
+                    })()}
                   </div>
                   <button
                     className="icon-button"

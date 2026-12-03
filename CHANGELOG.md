@@ -1,5 +1,21 @@
 # Registro modifiche
 
+## Non rilasciato — 3 dicembre 2026, modifica delle voci (fase 2)
+
+- Voti, attività personali e assenze si possono modificare: toccando la riga (in Agenda il titolo) o dai tre punti. Si apre la stessa finestra dell'inserimento, già compilata.
+- Cambiano solo i campi della finestra: attività completate e periodo di attività e assenze restano come sono. Una voce eliminata nel frattempo in un'altra scheda non viene ricreata e compare un avviso.
+- Nelle righe di voti e assenze il cestino è diventato il menu con i tre punti (Modifica, Elimina). Le attività delle classi mantengono il loro percorso.
+- Cinque testi nuovi in it/de/fr/en. Nessun cambio a schema, API o calcoli. Non pubblicato.
+
+## Non rilasciato — 3 dicembre 2026, rifiniture dell'app dopo il login (fase 1)
+
+- Menu a tendina: bordo, sfondo e altezza (44 px) uguali agli altri campi, in chiaro e scuro. Prima il bordo prendeva il colore del testo e il testo era troppo in basso.
+- Finestre di inserimento del diario: Annulla e Salva restano visibili mentre si scorre, con gli errori di salvataggio accanto. Il selettore della lingua resta in Impostazioni.
+- Statistiche: barre orizzontali con il nome di tutte le materie; linea dell'andamento intera anche con animazioni ridotte dal sistema; grafico dell'andamento dentro la sua scheda su telefono.
+- Statistiche, «Materie a confronto»: il titolo occupa sempre tutta la riga e le due medie restano allineate, anche fra 600 e 980 px; colori più leggibili.
+- Voti: nelle schede delle medie i nomi comuni non si spezzano più a metà parola.
+- Nessun cambio a dati, calcoli, permessi o API. Non pubblicato.
+
 ## Non pubblicato — Avvisi di sicurezza nelle dipendenze di sviluppo
 
 - `cross-spawn` 7.1.2, `terser` 5.51.4 e override `ws` 8.23.1: audit di nuovo a zero. Nessuna dipendenza di produzione cambiata. [Dettagli](docs/DEPENDENCY-SECURITY-2026-10-10.md#aggiornamento--2-dicembre-2026).

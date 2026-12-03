@@ -5,6 +5,14 @@
 Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Sites 29, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`; esiti in fondo al documento. Le prove dell’audit iniziale sotto fanno riferimento a Sites 27. Il successivo rilascio homepage Sites 30 è registrato in [Pubblicazione](DEPLOYMENT.md), senza una nuova verifica remota nel riordino documentale del 2 ottobre. Il precedente audit `c780569…`, le contraddizioni allora presenti e i risultati dei rilasci precedenti sono in VERIFICATION-HISTORY. Non vanno letti come affermazioni sul codice attuale.
 
 
+## Modifica delle voci (fase 2) — 3 dicembre 2026, solo locale
+
+5 test unitari su `lib/entry-edit.ts`. Chrome con account sintetico a 390 px: modifica di un voto da tastiera, di un'attività completata (resta completata) e di un'assenza, con confronto dei dati nel server: cambia solo la voce scelta. Verificati menu, ritorno del focus, annullamento con Esc e inserimento vuoto dopo una modifica. Due schede a 1280 px: voce eliminata nell'altra, avviso mostrato e voce non ricreata. Non verificati: Safari, telefoni fisici, lettori di schermo, modifica offline, righe con attività di classe, 320 px, tema scuro e altre lingue a schermo.
+
+## Rifiniture dopo il login (fase 1) — 3 dicembre 2026, solo locale
+
+Chrome con account sintetico (9 materie, 25 voti): Voti, finestra del voto e Statistiche a 320, 390 e 1280 px, chiaro e scuro, e in tedesco a 390 px. Nessuno scorrimento laterale; Salva visibile; ultimo campo non coperto a fuoco; voto non valido segnalato e voto valido salvato; linea dell'andamento senza tratteggio residuo con animazioni ridotte dal sistema. Non verificati: Safari, telefoni fisici, testo al 200%, lettori di schermo, francese e inglese, interruttore Riduci movimento dell'account, errore di salvataggio di rete nella finestra.
+
 ## Pannello Account (fase C) — 25 novembre 2026, pubblicato (Worker `d97b7254`)
 
 [Progetto](ACCOUNT-PANNELLO-FASE-C-2026-11-25.md). Dimostrato in locale: 3 test unitari sulla parola di conferma; 1 prova D1 reale su `profile` (51/51); browser con account Google e con password sintetici (onboarding senza handle, pannello in chiaro/scuro, 320 px, italiano e tedesco, handle rifiutato, eliminazione con «elimina» e pulizia completa nel D1 locale). Suite API locale: 171 controlli superati, 3 nuovi. **Non dimostrato:** ritorno del focus da Google con pannello visibile, francese e inglese nel browser, lettori di schermo, staging, produzione.
@@ -190,6 +198,10 @@ Aggiunta l’analisi dedicata, riutilizzando le ricerche iniziali e verificando 
 ## PERIODS-01 — consultazione annuale e storico
 
 Il rapporto del programma distingue la nuova patch da Sites 28: 115 test, 146 verifiche API locali, journey annuale/storico con corrente vuoto, omonimi/archiviati, destinazione esplicita e annullamento, quattro lingue, desktop e 320/390 px chiaro/scuro. Nessuna migrazione o nuova scala. Pubblicazione Sites **29** succeeded, deployment `appgdep_6abe8ea156008191bdddc2141ffb5162`; fonte, version ID e controllo domini nel rapporto. Residui device fisici e verifica utenti restano aperti.
+
+## PERIODS-02 — avvisi su date dei periodi, 1 dicembre 2026
+
+Origine: un periodo con l’anno di fine sbagliato veniva accettato senza avvisi. Le date dei periodi non decidono l’appartenenza dei voti (`semesterId`), quindi l’intervento aggiunge solo avvisi non bloccanti: periodo sovrapposto o più lungo di un anno nel form e nell’elenco Impostazioni (che ora mostra l’anno), data del voto fuori dal periodo con proposta dell’unico periodo attivo che la contiene. Validazione e import invariati. Prove: 2 nuovi test in `tests/grade-scope.test.ts`, suite completa 169/170 (l’unico fallito dipende da copie «… 2.sql» non tracciate in `drizzle/`), tipi puliti sui file toccati; browser locale con account sintetico: avvisi, scomparsa dopo la correzione, pulsante di proposta con focus sul periodo, desktop scuro e 390 px chiaro. Non provati: altre lingue a schermo, lettori di schermo, device fisici, deploy.
 
 
 ## IDENTITY-ARCH-01 / W7 — architettura, senza implementazione

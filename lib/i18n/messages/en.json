@@ -168,6 +168,11 @@
   "entry.weight": "Grade weight",
   "entry.saveDevice": "Grade saved on this device",
   "entry.saveFailed": "Save failed",
+  "entry.editGrade": "Edit grade",
+  "entry.editActivity": "Edit activity",
+  "entry.editAbsence": "Edit absence",
+  "entry.changesSaved": "Changes saved on this device",
+  "entry.missing": "This entry no longer exists. It may have been deleted on another device.",
   "entry.refreshFailed": "Refresh failed. Retry.",
   "settings.subjects": "Subjects",
   "settings.periods": "Semesters",
@@ -937,5 +942,10 @@
   "public.factWebValue": "Web",
   "public.factWebText": "In the browser, on a computer or phone.",
   "public.ctaTitle": "A school planner just for you.",
-  "public.ctaText": "Create an account and start with your subjects."
+  "public.ctaText": "Create an account and start with your subjects.",
+  "entry.gradeOutsidePeriod": "This date is outside {period} ({start} – {end}). You can still save: the grade will stay in this period.",
+  "entry.useMatchingPeriod": "Record in {period}",
+  "entry.periodTooLong": "This period lasts more than a year: check the year of the dates.",
+  "entry.periodOverlap": "These dates overlap {periods}. You can still save: grades stay in the period you record them in.",
+  "settings.periodOverlaps": "Overlaps {periods}."
 }
