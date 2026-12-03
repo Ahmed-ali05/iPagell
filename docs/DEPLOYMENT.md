@@ -12,9 +12,29 @@ npm run release:prepare
 npm run deploy:cloudflare
 ```
 
-`deploy:cloudflare` controlla che il checkout sia `main` pulita e allineata a `origin/main`, compila con `IPAGELL_DEPLOY_TARGET=cloudflare`, verifica che la config generata in `dist/server/wrangler.json` sia quella di produzione (Worker `ipagell`, D1 `ipagell-live`), esegue un dry run, applica al D1 remoto le migrazioni non ancora applicate e pubblica il Worker con quella config. `wrangler.jsonc` dalla radice non si usa per il deploy: la sua `main` punta all'entry del binding locale. Lo staging si pubblica con `CLOUDFLARE_ENV=staging npm run build:cloudflare` seguito da `npx wrangler deploy -c dist/server/wrangler.json --var GOOGLE_REDIRECT_URI:<indirizzo di ritorno dello staging>`, senza il passo di migrazione di produzione. Una migrazione applicata non si annulla con un rollback del codice. Richiede Node 22.23.4+ / 24.22.1+ / 26.12.1+.
+`deploy:cloudflare` controlla che il checkout sia `main` pulita e allineata a `origin/main`, compila con `IPAGELL_DEPLOY_TARGET=cloudflare`, verifica che la config generata in `dist/server/wrangler.json` sia quella di produzione (Worker `ipagell`, D1 `ipagell-live`), esegue un dry run, applica le migrazioni approvate (vedi sotto) e pubblica il Worker con quella config. `wrangler.jsonc` dalla radice non si usa per il deploy: la sua `main` punta all'entry del binding locale. Lo staging si pubblica con `CLOUDFLARE_ENV=staging npm run build:cloudflare` seguito da `npx wrangler deploy -c dist/server/wrangler.json --var GOOGLE_REDIRECT_URI:<indirizzo di ritorno dello staging>`, senza il passo di migrazione di produzione. Una migrazione applicata non si annulla con un rollback del codice. Richiede Node 22.23.4+ / 24.22.1+ / 26.12.1+.
 
-**Si pubblica solo da `main`.** `deploy:cloudflare` si ferma se il ramo non è `main`, se ci sono modifiche non committate o se `HEAD` non coincide con `origin/main`. `IPAGELL_DEPLOY_ANY_BRANCH=1` salta il controllo solo per emergenze consapevoli. Togliere da `drizzle/` le copie non tracciate: verrebbero lette come migrazioni da applicare.
+**Si pubblica solo da `main`.** `deploy:cloudflare` si ferma se il ramo non è `main` o se `HEAD` non coincide con `origin/main`.
+
+#### Blocco delle migrazioni
+
+Lo script si ferma, senza applicare né pubblicare nulla, se:
+
+- nel checkout ci sono modifiche o file non tracciati;
+- `drizzle/` non coincide con il commit (file in più, anche ignorati da Git, o file modificati);
+- non riesce a leggere dal D1 le migrazioni già applicate (sola lettura di `d1_migrations`);
+- il D1 ha migrazioni che mancano nel checkout, oppure ne manca una più vecchia dell'ultima applicata;
+- c'è una migrazione in attesa non approvata per nome, o un'approvazione che non corrisponde a una migrazione in attesa.
+
+Il controllo su `drizzle/` e sul D1 è ripetuto subito prima di applicare. `IPAGELL_DEPLOY_ANY_BRANCH=1` salta solo i controlli su ramo e checkout, mai quelli su `drizzle/` e sulle migrazioni. Se nessuna migrazione è in attesa, `migrations apply` non viene eseguito.
+
+Per approvare: prima backup, prova di ripristino su un D1 separato e verifica su staging; poi il nome esatto del file (più nomi separati da virgola):
+
+```bash
+IPAGELL_APPROVE_MIGRATIONS="0010_esempio.sql" npm run deploy:cloudflare
+```
+
+Lo script non verifica che backup, ripristino e staging siano stati fatti: l'approvazione resta una responsabilità del proprietario. Se la migrazione riesce ma la pubblicazione fallisce, ripetere il comando senza la variabile.
 
 ### Accesso con Google: configurazione
 
