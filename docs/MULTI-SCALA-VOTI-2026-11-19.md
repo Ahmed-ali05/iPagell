@@ -1,12 +1,12 @@
 # Più scale di voto — analisi di prodotto (19 novembre 2026)
 
-[Sistema voti](GRADING-SYSTEM.md) · [Analisi multi-sistema del 1 ottobre](improvement-2026-10-01/GRADING-EXTENSION-AUDIT.md) · [Prompt 10–14](improvement-2026-10-01/PROMPTS.md)
+[Sistema voti](GRADING-SYSTEM.md) · Analisi multi-sistema del 1 ottobre · Prompt 10–14
 
 Obiettivo: permettere a più studenti di usare iPagell supportando altre scale di voto, mantenendo il programma facile da usare, curato e riconoscibile. Questo documento è **solo analisi**: nessun codice, schema o dato è cambiato. Il runtime resta `numeric-1-6`.
 
 ## Punto di partenza verificato nel codice
 
-- Ricerca, fonti primarie e rischi sono già nell'[analisi del 1 ottobre](improvement-2026-10-01/GRADING-EXTENSION-AUDIT.md); questo documento non la sostituisce, ne propone una via più leggera da percorrere.
+- Ricerca, fonti primarie e rischi sono già nell'analisi del 1 ottobre; questo documento non la sostituisce, ne propone una via più leggera da percorrere.
 - `types/grading.ts` descrive già sistemi numerici (range o set, ordine crescente o inverso) e ordinati.
 - In pratica tutto legge `CURRENT_GRADING_SYSTEM` (1–6):
   - validazione e `gradeGoal` in `lib/validation.ts` (schemi `.strict()`, `SchoolData.version: 1`);

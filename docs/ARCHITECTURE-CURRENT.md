@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [Snapshot](REPO-SNAPSHOT.md) · [API](API.md) · [Verifiche](VERIFICATION-MATRIX.md)
 
-Aggiornamento: **10 ottobre 2026**, con correzioni puntuali del 19 novembre 2026 su hosting, build e migrazioni. Descrive il runtime pubblicato in Sites **33**, con consultazione annuale, homepage localizzata e semplificazione delle viste; il ridisegno UI e l'accesso con Google di novembre non sono ancora descritti qui (vedi [CHANGELOG](../CHANGELOG.md) e [ridisegno UI](UI-REDESIGN-2026-11-18.md)). Evidenze e limiti sono nella matrice; la cronologia resta in [ARCHITECTURE-HISTORY](archive/ARCHITECTURE-HISTORY.md). Il codice attuale prevale sempre sulla guida.
+Aggiornamento: **10 ottobre 2026**, con correzioni puntuali del 19 novembre 2026 su hosting, build e migrazioni. Descrive il runtime pubblicato in Sites **33**, con consultazione annuale, homepage localizzata e semplificazione delle viste; il ridisegno UI e l'accesso con Google di novembre non sono ancora descritti qui (vedi [CHANGELOG](../CHANGELOG.md) e [ridisegno UI](UI-REDESIGN-2026-11-18.md)). Evidenze e limiti sono nella matrice; la cronologia resta in ARCHITECTURE-HISTORY. Il codice attuale prevale sempre sulla guida.
 
 ## 1. Runtime, ingressi e navigazione
 
@@ -62,7 +62,7 @@ Registrazione account e primo diario sono due operazioni: `POST /api/auth/regist
 
 Classi richiede `IPAGELL_CLASSES=enabled`, membership corrente e ruolo. `lib/server/note-http.ts` richiede anche contratto Appunti 2 su note personali, condivise, pin e archivio autore. Le route materie della classe usano gli stessi controlli di account/membership ma non richiedono l'header del formato note. [Contratto API](API.md) documenta corpi, eccezioni e codici.
 
-Il progetto account standard **W7/prompt 04 è completato come architettura**, nell’[audit account](improvement-2026-10-01/AUTH-PRODUCT-AUDIT.md): credenziali separate, espansione e cutover/contrazione verificata, callback e policy. Il candidato [W8-A security](improvement-2026-10-01/AUTH-COMPATIBILITY-W8A.md) supporta lo schema Sites 39 invariato: modalità `legacy-unexpanded` solo quando mancano tutti gli oggetti dell’espansione e accounts ha esattamente le sei colonne legacy. Ogni scrittura auth e l’emissione sessione ripetono la verifica; uno schema parziale fallisce chiuso. Password/recovery in accounts restano autorevoli. La 0007 mai pubblicata e il suo snapshot sono rinviati in `operations/w8a/deferred-expansion/`, fuori dal runner Sites. Per compatibilità futura l’adattatore conserva schema 7/legacy e 8/credentials, con singleton assente/ignoto/paused bloccato e nessun fallback a credenziali obsolete. Il [runbook espansione](../operations/w8a/RUNBOOK.md) conserva i gate amministrativi e restore per il ciclo rinviato. Nessun provider o cutover. La prova privata HTTPS/rollback del Worker è registrata nella [preparazione](improvement-2026-10-01/W8A-RELEASE-PREPARATION.md); non attesta restore DB.
+Il progetto account standard **W7/prompt 04 è completato come architettura**, nell’audit account: credenziali separate, espansione e cutover/contrazione verificata, callback e policy. Il candidato W8-A security supporta lo schema Sites 39 invariato: modalità `legacy-unexpanded` solo quando mancano tutti gli oggetti dell’espansione e accounts ha esattamente le sei colonne legacy. Ogni scrittura auth e l’emissione sessione ripetono la verifica; uno schema parziale fallisce chiuso. Password/recovery in accounts restano autorevoli. La 0007 mai pubblicata e il suo snapshot sono rinviati in `operations/w8a/deferred-expansion/`, fuori dal runner Sites. Per compatibilità futura l’adattatore conserva schema 7/legacy e 8/credentials, con singleton assente/ignoto/paused bloccato e nessun fallback a credenziali obsolete. Il runbook espansione conserva i gate amministrativi e restore per il ciclo rinviato. Nessun provider o cutover. La prova privata HTTPS/rollback del Worker è registrata nella preparazione; non attesta restore DB.
 
 ## 4. Sessione e sincronizzazione del diario
 
@@ -150,7 +150,7 @@ it/de/fr/en: cataloghi con chiavi e placeholder verificati, scelta interfaccia i
 
 ## 10. Schema, controlli e produzione
 
-[Inventario](REPO-INVENTORY.md): 23 tabelle e 10 migrazioni: 0000–0006 identiche a Sites 39, 0007 espansione solo schema e 0008 bootstrap in modalità legacy, applicate al D1 di produzione il 19 novembre 2026 (stato `7/legacy`, [piano W8-B](improvement-2026-10-01/W8B-PIANO-CLOUDFLARE.md)); 0009 (25 novembre, metadati delle sessioni: solo colonne facoltative più riempimento delle sessioni aperte) non è ancora applicata in produzione; route/metodi, script e dipendenze verificati dal sorgente. Le migrazioni 0005/0006 aggiungono appunti, materie, pin e formato; non modificare SQL già pubblicato. `diaries.user_id` non ha FK SQL verso accounts: la cancellazione passa dalle API transazionali.
+[Inventario](REPO-INVENTORY.md): 23 tabelle e 10 migrazioni: 0000–0006 identiche a Sites 39, 0007 espansione solo schema e 0008 bootstrap in modalità legacy, applicate al D1 di produzione il 19 novembre 2026 (stato `7/legacy`, piano W8-B); 0009 (25 novembre, metadati delle sessioni: solo colonne facoltative più riempimento delle sessioni aperte) non è ancora applicata in produzione; route/metodi, script e dipendenze verificati dal sorgente. Le migrazioni 0005/0006 aggiungono appunti, materie, pin e formato; non modificare SQL già pubblicato. `diaries.user_id` non ha FK SQL verso accounts: la cancellazione passa dalle API transazionali.
 
 `npm run check` comprende lint, TypeScript, test, cataloghi, inventario e link documentali. `release:prepare` aggiunge build/precache. La CI include audit dipendenze e prove auth/restore su D1 locale sintetico; non esegue le suite API/browser e non pubblica. Risultati reali e lacune: [Matrice di verifica](VERIFICATION-MATRIX.md).
 
@@ -165,14 +165,14 @@ proprio per PDF.js/LiteRT-LM/hash. Nell’area L1 originali ed estratti rimangon
 verificati nella cache IndexedDB dedicata. La copia esplicita in L2 li rende persistenti
 nell’archivio separato descritto sotto. Parser in module worker, embedding in classic worker,
 job annullabili e fonti con hash/pagina/intervalli UTF-16. Nessuna dipendenza da `SchoolData`,
-Appunti, account o API; nessun asset AI nel precache principale. Il [rapporto L1](SPAZIO-STUDIO-AI-L1.md)
-distingue benchmark sintetico riuscito e qualifiche ancora mancanti. Il successivo [L2](SPAZIO-STUDIO-AI-L2.md) aggiunge `study-graph-v1`,
+Appunti, account o API; nessun asset AI nel precache principale. Il rapporto L1
+distingue benchmark sintetico riuscito e qualifiche ancora mancanti. Il successivo L2 aggiunge `study-graph-v1`,
 mappa manuale e IndexedDB `ipagell-study-lab-archive-v1`: un record atomico per profilo
 sintetico con revisione CAS, originali, estratti, grafo/stato personale e cronologia.
 Export/ripristino `study-backup-v1` separato dal diario, tombstone contro riscritture dopo
 cancellazione. Una materia per profilo; nessuna autenticazione o integrazione nell’app.
 
-Il [banco L3](SPAZIO-STUDIO-AI-L3.md), aggiunto l’8 ottobre, mantiene le proposte fuori
+Il banco L3, aggiunto l’8 ottobre, mantiene le proposte fuori
 dall’archivio L2. Pesi E2B fissati in OPFS, hash incrementale prima di ogni uso, quota
 per copia temporanea e comando di download separato. Generatore e embedding in classic
 worker distinti e sequenziali, watchdog per sezione e invalidazione al cambio contesto.
@@ -180,7 +180,7 @@ Prompt/schema `study-proposals-v1`, riferimenti ai chunk L1 e diff di sola lettu
 note/stato personale. Nessun modello qualificato; accettazione e integrazione restano sospese.
 
 
-La [ripresa dell'8 ottobre](SPAZIO-STUDIO-AI-RIPRESA.md) conserva gli esiti originali e
+La ripresa dell'8 ottobre conserva gli esiti originali e
 corregge il criterio L1 impossibile. Pagine di sviluppo a corpus sintetico fisso isolano
 risposta finale/tempi L3 e confronto 270M su campione distinto; sono escluse dalla build.
 Il trasporto L3 invia la richiesta nel messaggio utente e distingue contenuto/canali.

@@ -62,7 +62,7 @@ La produzione è **[ipagell.website](https://ipagell.website)**, su un Worker Cl
 
 ## Documentazione
 
-L'[indice](docs/README.md) separa guide correnti, specifiche future e storico. Punti di partenza: [snapshot corrente](docs/REPO-SNAPSHOT.md), [architettura corrente](docs/ARCHITECTURE-CURRENT.md), [contratto API](docs/API.md), [matrice di verifica](docs/VERIFICATION-MATRIX.md), [piano prodotto](docs/PRODOTTO.md) e [changelog](CHANGELOG.md).
+L'[indice](docs/README.md) separa guide correnti, specifiche future e storico. Punti di partenza: [snapshot corrente](docs/REPO-SNAPSHOT.md), [architettura corrente](docs/ARCHITECTURE-CURRENT.md), [contratto API](docs/API.md), [matrice di verifica](docs/VERIFICATION-MATRIX.md) e [changelog](CHANGELOG.md).
 
 ## Stato del progetto
 

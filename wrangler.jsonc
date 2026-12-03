@@ -29,7 +29,7 @@
       "enabled": true,
       "head_sampling_rate": 1,
       // Nessun log automatico per richiesta (IP, posizione, user agent, account):
-      // restano solo gli errori registrati dal codice. Vedi docs/legal.
+      // restano solo gli errori registrati dal codice.
       "invocation_logs": false
     }
   },
@@ -39,8 +39,9 @@
       "workers_dev": true,
       "routes": [],
       "vars": {
-        "IPAGELL_CLASSES": "enabled",
-        "GOOGLE_REDIRECT_URI": "https://ipagell-staging.ahmedbasto59.workers.dev/api/auth/oauth/google/callback"
+        "IPAGELL_CLASSES": "enabled"
+        // GOOGLE_REDIRECT_URI dello staging si passa al deploy con --var.
+        // Vedi docs/DEPLOYMENT.md.
       },
       "d1_databases": [
         {

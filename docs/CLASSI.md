@@ -1,6 +1,6 @@
 # Classi autogestite
 
-[Indice](../README.md) · [Piano prodotto](PRODOTTO.md) · [Sicurezza](../SECURITY.md)
+[Indice](../README.md) · Piano prodotto · [Sicurezza](../SECURITY.md)
 
 Aggiornamento: **1 ottobre 2026**. C1 (gruppi), C2 (eventi), C3 (agenda personale collegata), materie e appunti della classe sono implementati. Annunci, materiali e le estensioni C4/C5 restano pianificati. [Appunti correnti](APPUNTI-SPEC.md) e [matrice di verifica](VERIFICATION-MATRIX.md).
 
@@ -171,7 +171,7 @@ Gli ID sono opachi. Un ID valido non concede accesso. Gli aggiornamenti di event
 | C4 — cura | Pianificata | Attività minima, segnalazioni, liste grandi, accessibilità e notifiche in-app | Prova con più classi e dataset realistico |
 | C5 — materiali | Pianificata | Annunci, link e poi file con storage/scansione | Politica dati e infrastruttura file approvate |
 
-L'interruttore server permette di disattivare l'area Classi in caso di incidente. C1/C2/C3 sono implementate nel codice; l'attivazione del flag nell'ambiente Sites pubblicato non è verificabile dalla repository. Non ampliare la promozione prima di chiudere i P0 di affidabilità applicabili nella [roadmap](PRODOTTO.md). Ogni fase ha test API e UI, documentazione e rilascio separato.
+L'interruttore server permette di disattivare l'area Classi in caso di incidente. C1/C2/C3 sono implementate nel codice; l'attivazione del flag nell'ambiente Sites pubblicato non è verificabile dalla repository. Non ampliare la promozione prima di chiudere i P0 di affidabilità applicabili nella roadmap. Ogni fase ha test API e UI, documentazione e rilascio separato.
 
 ### Avvio C0
 

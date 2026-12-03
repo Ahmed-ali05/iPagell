@@ -1,8 +1,8 @@
 # Fase A — Sessioni visibili e revocabili: progetto del 25 novembre 2026
 
-[Indice](README.md) · [Analisi gestione account](ANALISI-GESTIONE-ACCOUNT-2026-11-25.md) · [API](API.md) · [Sicurezza](../SECURITY.md)
+[Indice](README.md) · Analisi gestione account · [API](API.md) · [Sicurezza](../SECURITY.md)
 
-**Implementato il 25 novembre 2026 sul ramo `feat/account-sessioni`, pubblicato in produzione il 25 novembre 2026 (Worker `d97b7254`); migrazione 0009 applicata a `ipagell-live`.** Le cinque decisioni del §9 sono state confermate dal proprietario così come proposte. Le differenze fra progetto e codice sono nel §12. Questo documento traduce la fase A dell'[analisi](ANALISI-GESTIONE-ACCOUNT-2026-11-25.md) in schema, API, interfaccia, rilascio e prove. Le scelte segnate come **proposta** attendono conferma del proprietario (§9).
+**Implementato il 25 novembre 2026 sul ramo `feat/account-sessioni`, pubblicato in produzione il 25 novembre 2026 (Worker `d97b7254`); migrazione 0009 applicata a `ipagell-live`.** Le cinque decisioni del §9 sono state confermate dal proprietario così come proposte. Le differenze fra progetto e codice sono nel §12. Questo documento traduce la fase A dell'analisi in schema, API, interfaccia, rilascio e prove. Le scelte segnate come **proposta** attendono conferma del proprietario (§9).
 
 ## 1. Obiettivo e perimetro
 
@@ -154,8 +154,8 @@ Comportamento (skill apple-design e microinteractions):
   - [API.md](API.md): nuova riga e sezione;
   - [SECURITY.md](../SECURITY.md): metadati, limite di 20, revoca;
   - [ARCHITECTURE-CURRENT.md](ARCHITECTURE-CURRENT.md) §3: correggere anche «Google non ancora in produzione»;
-  - [/legale](../app/legale/page.tsx) e [bozza di informativa](legal/INFORMATIVA-PRIVACY-IT-BOZZA.md): proposta di testo — «Per ogni sessione conserviamo quando è iniziata, l'ultima attività (con precisione di circa 15 minuti), il metodo d'accesso e il tipo di browser e sistema, per mostrarti i dispositivi connessi. Non conserviamo l'indirizzo IP. Questi dati vengono eliminati con la sessione.»;
-  - [procedura richieste](legal/PROCEDURA-RICHIESTE-PRIVACY.md): nuove colonne di `sessions`;
+  - [/legale](../app/legale/page.tsx) e bozza di informativa: proposta di testo — «Per ogni sessione conserviamo quando è iniziata, l'ultima attività (con precisione di circa 15 minuti), il metodo d'accesso e il tipo di browser e sistema, per mostrarti i dispositivi connessi. Non conserviamo l'indirizzo IP. Questi dati vengono eliminati con la sessione.»;
+  - procedura richieste: nuove colonne di `sessions`;
   - inventario (`npm run docs:generate`) e conteggio migrazioni in [REPO-SNAPSHOT](REPO-SNAPSHOT.md) e nell'architettura;
   - [CHANGELOG](../CHANGELOG.md).
 

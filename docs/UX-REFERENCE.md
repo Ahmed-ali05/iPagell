@@ -49,7 +49,7 @@ Aggiornato: 27 settembre 2026. Pulizia mirata di copy e gerarchia informativa.
 
 ## Pulizia UX e copy — 27 settembre 2026
 
-Il [report P0/P1/P2](archive/UX-COPY-AUDIT-2026-09-27.md) registra il passaggio su landing, ingresso, viste del diario e moduli. Sono stati tolti i blocchi ripetuti della landing, helper ovvi e metriche a zero nell'assenza di dati; la nuova materia parte dal solo nome e lascia colore, docente e pesi in un dettaglio espandibile. È stato corretto il lessico del backup precedente e precisato il comportamento delle attività di classe collegate. Le date del semestre, il recupero account, gli stati di sincronizzazione e le conseguenze delle azioni distruttive restano esposti nel contesto pertinente. Le sezioni cronologiche sottostanti descrivono gli interventi precedenti.
+Il report P0/P1/P2 registra il passaggio su landing, ingresso, viste del diario e moduli. Sono stati tolti i blocchi ripetuti della landing, helper ovvi e metriche a zero nell'assenza di dati; la nuova materia parte dal solo nome e lascia colore, docente e pesi in un dettaglio espandibile. È stato corretto il lessico del backup precedente e precisato il comportamento delle attività di classe collegate. Le date del semestre, il recupero account, gli stati di sincronizzazione e le conseguenze delle azioni distruttive restano esposti nel contesto pertinente. Le sezioni cronologiche sottostanti descrivono gli interventi precedenti.
 
 Questo documento conserva contesto, evidenze e proposte. Non certifica un rilascio e non autorizza automaticamente interventi futuri.
 
@@ -103,7 +103,7 @@ Il prossimo ciclo dovrebbe concentrarsi sulla struttura di Agenda e Classi, come
 
 ## Affidabilità — 23 settembre 2026
 
-Distinti il conflitto remoto e l'aggiornamento da un'altra scheda del dispositivo. Quest'ultimo blocca la scrittura obsoleta e propone «Aggiorna copia del dispositivo», conservando i valori del modulo. I problemi di storage non vengono più descritti automaticamente come offline; un refresh fallito mantiene consultabile il diario aperto. Una conferma remota persa viene riconosciuta quando tutti i dati coincidono. Il recupero dei conflitti reali resta esplicito, senza merge automatico. Evidenze e limiti in [Affidabilità](archive/RELIABILITY.md); UX10 non è dichiarato completato.
+Distinti il conflitto remoto e l'aggiornamento da un'altra scheda del dispositivo. Quest'ultimo blocca la scrittura obsoleta e propone «Aggiorna copia del dispositivo», conservando i valori del modulo. I problemi di storage non vengono più descritti automaticamente come offline; un refresh fallito mantiene consultabile il diario aperto. Una conferma remota persa viene riconosciuta quando tutti i dati coincidono. Il recupero dei conflitti reali resta esplicito, senza merge automatico. Evidenze e limiti in Affidabilità; UX10 non è dichiarato completato.
 
 ## Installazione dalla Home — 23 settembre 2026
 
@@ -125,7 +125,7 @@ La CTA «Installa» usa `beforeinstallprompt` soltanto se emesso dal browser. Sa
 8. Interfaccia leggibile, focus visibile, movimento riducibile; target tattili di almeno 44 px come obiettivo già documentato.
 9. Privilegiare interventi piccoli e coerenti. Nessun redesign, nuova sezione o nuova funzione solo per sembrare più moderni.
 
-Fonti: `PRODOTTO.md`, [usabilità storica](archive/USABILITA.md), `CLASSI.md` e istruzioni dell'utente in questa conversazione.
+Fonti: `PRODOTTO.md`, usabilità storica, `CLASSI.md` e istruzioni dell'utente in questa conversazione.
 
 ## Perché dovrebbe servire a uno studente
 

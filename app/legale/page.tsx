@@ -4,7 +4,7 @@ import styles from "@/app/public-space.module.css";
 import legal from "./legale.module.css";
 
 /*
- * Testi per gli utenti tratti dalle bozze in docs/legal (informativa, regole d'uso,
+ * Testi per gli utenti tratti dalle bozze interne (informativa, regole d'uso,
  * cookie/archivi). Le note interne delle bozze non vanno pubblicate qui.
  * Se cambia un comportamento descritto, aggiornare insieme bozze e pagina.
  */

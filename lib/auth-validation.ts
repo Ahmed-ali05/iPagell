@@ -24,7 +24,7 @@ export const signupSchema = z
   .object({
     username: usernameSchema,
     password: passwordSchema,
-    // Dichiarazione di età: 14 anni o autorizzazione di un genitore (docs/legal).
+    // Dichiarazione di età: 14 anni o autorizzazione di un genitore.
     ageConfirmed: z.literal(true, { message: "Conferma l’età o l’autorizzazione di un genitore." }),
   })
   .strict();

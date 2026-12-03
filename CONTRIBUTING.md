@@ -1,6 +1,6 @@
 # Contributing to iPagell
 
-[README](README.md) · [Product plan](docs/PRODOTTO.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[README](README.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 Thanks for your interest in iPagell. Focused issues and pull requests are welcome. Before starting a large change, open an issue describing the problem, the goal and the scope so we can agree on the approach first.
 
