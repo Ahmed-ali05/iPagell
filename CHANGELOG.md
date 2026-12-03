@@ -1,5 +1,9 @@
 # Registro modifiche
 
+## Non rilasciato — 3 dicembre 2026, scelta della lingua
+
+- Chi apriva l'app da un indirizzo con la lingua e poi ne sceglieva un'altra la perdeva alla visita successiva, e la pagina dichiarava la lingua sbagliata. Ora l'indirizzo vale solo all'apertura. Nessun cambio a dati o API. Non pubblicato.
+
 ## Non rilasciato — 3 dicembre 2026, Impostazioni in quattro sezioni (fase 4)
 
 - Impostazioni divise in Scuola (semestri e materie), Aspetto (lingua, tema, movimento, installazione), Dati e backup, Account (nome, metodi d'accesso, uscita, dispositivi, sicurezza). «Esci e rimuovi la copia locale» è subito visibile in Account.

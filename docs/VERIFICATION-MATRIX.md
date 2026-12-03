@@ -5,6 +5,10 @@
 Evidenze aggiornate al **1 ottobre 2026**. Riferimento delle prove annuali: Sites 29, sorgente `02cb8843867987dbb3552e049fd1aecd5f755352`; esiti in fondo al documento. Le prove dell’audit iniziale sotto fanno riferimento a Sites 27. Il successivo rilascio homepage Sites 30 è registrato in [Pubblicazione](DEPLOYMENT.md), senza una nuova verifica remota nel riordino documentale del 2 ottobre. Il precedente audit `c780569…`, le contraddizioni allora presenti e i risultati dei rilasci precedenti sono in VERIFICATION-HISTORY. Non vanno letti come affermazioni sul codice attuale.
 
 
+## Scelta della lingua — 3 dicembre 2026, solo locale
+
+Errore riprodotto e poi assente in Chrome headless sul server di sviluppo: apertura con `uiLocale=it`, scelta di de e fr, ricarica senza parametro (resta fr, anche in `html lang`), nuova apertura con `uiLocale=it` (torna it).
+
 ## Impostazioni in quattro sezioni (fase 4) — 3 dicembre 2026, solo locale
 
 Chrome headless sul server di sviluppo con account sintetici: le quattro sezioni a 320 (it/de/fr), 390, 601, 726, 820, 900 e 1280 px, tema scuro a 390 e 1280; testo al 200% simulato a 390. Schede con le frecce, apertura da menu, profilo, Home e ritorno Google simulato; archiviazione e ripristino di un semestre, cambio lingua, finestra di conferma dell'uscita. Non provati: uscita completata, esportazione e importazione, conferma Google reale, account Google, Safari, telefoni fisici, lettori di schermo, build aperta nel browser (solo compilata).
